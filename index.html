@@ -177,8 +177,21 @@
       box-shadow: 0 4px 14px rgba(74, 222, 128, 0.25);
     }
 
+    .knife-badge {
+      background: rgba(153, 27, 27, 0.82);
+      border: 1.5px solid #fde047;
+      color: #fef08a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.38);
+    }
+
     .hud-right {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 8px;
       pointer-events: auto;
     }
@@ -201,6 +214,12 @@
     .icon-btn:hover {
       border-color: #fbbf24;
       color: #fde68a;
+    }
+
+    .icon-btn.menu-btn {
+      border-color: rgba(251, 191, 36, 0.58);
+      color: #fde68a;
+      background: rgba(30, 27, 46, 0.92);
     }
 
     #touch-controls {
@@ -290,6 +309,7 @@
       padding: 18px;
       z-index: 30;
       transition: opacity 0.25s ease;
+      overflow-y: auto;
     }
 
     .overlay.hidden {
@@ -301,11 +321,16 @@
       background: linear-gradient(165deg, rgba(20, 27, 46, 0.97), rgba(10, 14, 26, 0.99));
       border: 1.5px solid rgba(251, 191, 36, 0.45);
       border-radius: 22px;
-      padding: clamp(20px, 4vw, 34px);
-      max-width: 560px;
+      padding: clamp(18px, 3.5vw, 30px);
+      max-width: 580px;
       width: 100%;
       text-align: center;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+      margin: auto;
+    }
+
+    .level-select-card {
+      max-width: 780px;
     }
 
     .badge {
@@ -324,31 +349,158 @@
 
     h1 {
       font-family: 'Bungee', sans-serif;
-      font-size: clamp(1.9rem, 5.2vw, 2.75rem);
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
       line-height: 1.1;
       color: #fbbf24;
       text-shadow: 0 4px 0 #991b1b, 0 8px 24px rgba(251, 191, 36, 0.28);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    h2.level-select-title {
+      font-family: 'Bungee', sans-serif;
+      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      line-height: 1.15;
+      color: #fbbf24;
+      text-shadow: 0 3px 0 #991b1b;
+      margin-bottom: 8px;
     }
 
     .desc {
       color: #cbd5e1;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
 
-    .start-bust-frame {
-      width: 220px;
-      height: 205px;
-      margin: 8px auto 20px;
+    .start-hero-frame {
+      position: relative;
+      width: min(300px, 78vw);
+      aspect-ratio: 1 / 1;
+      margin: 6px auto 16px;
       border-radius: 22px;
-      background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.24), rgba(15, 23, 42, 0.95));
-      border: 2px solid rgba(251, 191, 36, 0.6);
+      background: radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.22), rgba(15, 23, 42, 0.96));
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.6), 0 12px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55), 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    #start-artwork-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #start-bust-canvas {
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .menu-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .play-btn {
+      padding: 13px 24px;
+      font-family: 'Bungee', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      color: #1c1917;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ef4444 100%);
+      border: 2px solid #fef9c3;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .secondary-btn {
+      padding: 13px 22px;
+      font-family: 'Bungee', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .secondary-btn:hover {
+      transform: translateY(-2px);
+      border-color: #fde047;
+      background: linear-gradient(145deg, rgba(51, 65, 85, 0.95), rgba(30, 41, 59, 0.98));
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+
+    .level-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-4px);
+      border-color: #fbbf24;
+      box-shadow: 0 12px 26px rgba(251, 191, 36, 0.22);
+    }
+
+    .level-preview-canvas {
+      width: 100%;
+      aspect-ratio: 480 / 340;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #090e1a;
+      display: block;
+    }
+
+    .level-card-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+    }
+
+    .level-card-name {
+      font-family: 'Bungee', sans-serif;
+      font-size: 0.88rem;
+      color: #fde68a;
+      line-height: 1.25;
+    }
+
+    .level-card-sub {
+      font-size: 0.76rem;
+      color: #cbd5e1;
     }
 
     .intro-dish-box {
@@ -402,25 +554,6 @@
       transition: width 0.08s linear;
     }
 
-    .play-btn {
-      padding: 13px 28px;
-      font-family: 'Bungee', sans-serif;
-      font-size: 1rem;
-      letter-spacing: 0.05em;
-      color: #1c1917;
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ef4444 100%);
-      border: 2px solid #fef9c3;
-      border-radius: 14px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .play-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
     .next-stage-btn {
       position: absolute;
       bottom: 24px;
@@ -472,6 +605,9 @@
     @media (max-width: 720px) {
       #basket-hud {
         display: none;
+      }
+      .levels-grid {
+        grid-template-columns: 1fr;
       }
       .dpad {
         grid-template-columns: repeat(3, 46px);
@@ -528,6 +664,10 @@
       </div>
 
       <div class="hud-right">
+        <button class="icon-btn menu-btn" id="hud-menu-btn" title="Retourner au menu principal">
+          <span>🏠</span>
+          <span>Menu</span>
+        </button>
         <button class="icon-btn" id="sprite-btn" title="Charger une image externe pour le héros">
           <span>🖼️</span>
           <span>Sprite</span>
@@ -561,7 +701,7 @@
       </div>
     </div>
 
-    <!-- Écran de démarrage : GAT, à table -->
+    <!-- Menu principal de démarrage : GAT, à table -->
     <div class="overlay" id="start-overlay">
       <div class="card">
         <span class="badge">Arcade Culinaire</span>
@@ -570,11 +710,30 @@
           Flèches / ZQSD : déplacer &amp; grimper • <strong>Espace</strong> : sauter • <strong>F</strong> : lancer une fourchette.
         </p>
 
-        <div class="start-bust-frame">
-          <canvas id="start-bust-canvas" width="220" height="200"></canvas>
+        <div class="start-hero-frame">
+          <img id="start-artwork-img" src="./À table ! Arcade gourmande.png" alt="À table ! Arcade gourmande" />
+          <canvas id="start-bust-canvas" width="300" height="300"></canvas>
         </div>
 
-        <button class="play-btn" id="start-btn">DÉMARRER</button>
+        <div class="menu-actions">
+          <button class="play-btn" id="start-btn">DÉMARRER LE JEU</button>
+          <button class="secondary-btn" id="level-select-btn">SÉLECTION DE NIVEAU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seconde fenêtre : Sélection de niveau avec aperçus visuels -->
+    <div class="overlay hidden" id="level-select-overlay">
+      <div class="card level-select-card">
+        <span class="badge">Choix du Tableau</span>
+        <h2 class="level-select-title">SÉLECTION DE NIVEAU</h2>
+        <p class="desc">Choisissez un niveau pour consulter son aperçu et lancer la préparation.</p>
+
+        <div class="levels-grid" id="levels-grid"></div>
+
+        <div class="menu-actions">
+          <button class="secondary-btn" id="back-to-menu-btn">◀ RETOUR</button>
+        </div>
       </div>
     </div>
 
@@ -631,7 +790,6 @@
     const W = 960;
     const H = 680;
     const gravity = 1150;
-    // Saut calibré juste pour franchir un ennemi sans dépasser les plateformes supérieures
     const jumpForce = -295;
     const climbSpeed = 155;
     const MAX_LIVES = 3;
@@ -641,7 +799,16 @@
 
     const INGREDIENT_INITIAL_DELAY = 5.0;
     const INGREDIENT_RESPAWN_DELAY = 5.0;
-    const BOSS_EDGE_MARGIN = 68;
+    const ENEMY_CARRY_DURATION = 4.0;
+
+    const BONUS_FIRST_SPAWN_DELAY = 20.0;
+    const BONUS_PICKUP_DURATION = 5.0;
+    const BONUS_EFFECT_DURATION = 15.0;
+    const BONUS_RESPAWN_DELAY = 20.0;
+    const cassouletJumpForce = -640;
+    const FLUSH_RESPAWN_DELAY = 2.0;
+
+    const BONUS_TYPES = ['KNIFE', 'CASSOULET', 'CHAIN'];
 
     let viewScale = 1;
     let viewOffsetX = 0;
@@ -676,11 +843,19 @@
     const statusBadgesEl = document.getElementById('status-badges');
 
     const startOverlay = document.getElementById('start-overlay');
+    const levelSelectOverlay = document.getElementById('level-select-overlay');
     const stageIntroOverlay = document.getElementById('stage-intro-overlay');
     const endOverlay = document.getElementById('end-overlay');
+    const levelsGridEl = document.getElementById('levels-grid');
 
+    const startArtworkImg = document.getElementById('start-artwork-img');
     const startBustCanvas = document.getElementById('start-bust-canvas');
     const startBustCtx = startBustCanvas.getContext('2d');
+
+    startArtworkImg.addEventListener('error', () => {
+      startArtworkImg.style.display = 'none';
+      startBustCanvas.style.display = 'block';
+    });
 
     const introBadge = document.getElementById('intro-badge');
     const introDishTitle = document.getElementById('intro-dish-title');
@@ -688,6 +863,7 @@
     const introCountdownText = document.getElementById('intro-countdown-text');
     const introGaugeFill = document.getElementById('intro-gauge-fill');
 
+    const hudMenuBtn = document.getElementById('hud-menu-btn');
     const soundBtn = document.getElementById('sound-btn');
     const soundIcon = document.getElementById('sound-icon');
     const soundLabel = document.getElementById('sound-label');
@@ -722,7 +898,7 @@
         this.ctx = null;
         this.musicTimer = null;
         this.step = 0;
-        this.isMusicPlaying = false;
+        this.mode = null;
       }
 
       init() {
@@ -735,20 +911,87 @@
         }
       }
 
+      unlockOnGesture() {
+        this.init();
+        if (!this.enabled) return;
+        if (game.status === 'START' || game.status === 'LEVEL_SELECT') {
+          this.startMenuMusic();
+        } else if (game.status === 'PLAYING') {
+          this.startMusic();
+        }
+      }
+
       toggle() {
         this.enabled = !this.enabled;
         if (!this.enabled) {
           this.stopMusic();
-        } else if (game.status === 'PLAYING') {
-          this.startMusic();
+        } else {
+          this.init();
+          if (game.status === 'START' || game.status === 'LEVEL_SELECT') {
+            this.startMenuMusic();
+          } else if (game.status === 'PLAYING') {
+            this.startMusic();
+          }
         }
         return this.enabled;
       }
 
-      startMusic() {
-        if (!this.enabled || this.isMusicPlaying) return;
+      startMenuMusic() {
+        if (!this.enabled) return;
         this.init();
-        this.isMusicPlaying = true;
+        if (this.musicTimer && this.mode === 'MENU') return;
+        this.stopMusic();
+        this.mode = 'MENU';
+        this.step = 0;
+
+        const menuLead = [
+          523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 783.99,
+          587.33, 739.99, 880.00, 1174.66, 1046.50, 880.00, 739.99, 587.33,
+          659.25, 783.99, 987.77, 1318.51, 1174.66, 987.77, 783.99, 659.25,
+          587.33, 659.25, 783.99, 880.00, 987.77, 880.00, 783.99, 659.25
+        ];
+
+        const menuBass = [
+          261.63, 392.00, 261.63, 392.00, 261.63, 392.00, 329.63, 392.00,
+          293.66, 440.00, 293.66, 440.00, 293.66, 440.00, 369.99, 440.00,
+          329.63, 493.88, 329.63, 493.88, 329.63, 493.88, 392.00, 493.88,
+          293.66, 392.00, 261.63, 392.00, 246.94, 392.00, 261.63, 392.00
+        ];
+
+        this.musicTimer = setInterval(() => {
+          if (!this.enabled || !this.ctx) return;
+          if (game.status !== 'START' && game.status !== 'LEVEL_SELECT') return;
+          if (this.ctx.state === 'suspended') return;
+
+          const idx = this.step % 32;
+          const note = menuLead[idx];
+          const bass = menuBass[idx];
+
+          if (note > 0) {
+            this.playTone(note, note * 1.008, 0.11, 'triangle', 0.036, 0);
+            if (idx % 2 === 0) {
+              this.playTone(note * 0.5, note * 0.5, 0.09, 'square', 0.015, 0);
+            }
+          }
+          if (bass > 0) {
+            this.playTone(bass, bass, 0.11, 'sine', 0.035, 0);
+          }
+          if (idx % 4 === 2) {
+            this.playNoise(0.04, 2800, 0.015);
+          }
+
+          this.step++;
+        }, 125);
+      }
+
+      startMusic() {
+        if (!this.enabled) return;
+        this.init();
+        const isBossStage = Boolean(LEVELS[game.levelIndex] && LEVELS[game.levelIndex].hasBoss);
+        const targetMode = isBossStage ? 'BOSS' : 'GAME';
+        if (this.musicTimer && this.mode === targetMode) return;
+        this.stopMusic();
+        this.mode = targetMode;
         this.step = 0;
 
         const normalLead = [
@@ -783,11 +1026,11 @@
           if (!this.enabled || !this.ctx || game.status !== 'PLAYING') return;
           if (this.ctx.state === 'suspended') return;
 
-          const isBossStage = Boolean(LEVELS[game.levelIndex] && LEVELS[game.levelIndex].hasBoss);
+          const bossNow = Boolean(LEVELS[game.levelIndex] && LEVELS[game.levelIndex].hasBoss);
           const idx = this.step % 32;
           const bar = Math.floor(this.step / 32) % 4;
 
-          if (isBossStage) {
+          if (bossNow) {
             const bNote = bossLead[idx];
             if (bNote > 0) {
               this.playTone(bNote, bNote * 0.985, 0.105, 'sawtooth', 0.032, 0);
@@ -824,7 +1067,7 @@
       }
 
       stopMusic() {
-        this.isMusicPlaying = false;
+        this.mode = null;
         if (this.musicTimer) {
           clearInterval(this.musicTimer);
           this.musicTimer = null;
@@ -881,9 +1124,17 @@
         this.playTone(210, 270, 0.05, 'triangle', 0.035);
       }
 
-      dodge() {
-        this.playTone(540, 920, 0.11, 'triangle', 0.07, 0);
-        this.playTone(820, 1140, 0.13, 'sine', 0.07, 0.06);
+      playKnifePickup() {
+        if (!this.enabled || !this.ctx) return;
+        this.playTone(660, 1320, 0.09, 'sawtooth', 0.09, 0);
+        this.playTone(990, 1760, 0.14, 'triangle', 0.09, 0.07);
+      }
+
+      playFart() {
+        if (!this.enabled || !this.ctx) return;
+        this.playTone(135, 58, 0.19, 'sawtooth', 0.11, 0);
+        this.playTone(105, 44, 0.22, 'square', 0.07, 0.03);
+        this.playNoise(0.18, 320, 0.065);
       }
 
       playMiam() {
@@ -943,12 +1194,15 @@
         this.playTone(260, 125, 0.24, 'triangle', 0.085, 0.12);
       }
 
-      playSpawn() {
-        this.playTone(220, 580, 0.14, 'triangle', 0.05);
+      playFlushSuck() {
+        if (!this.enabled || !this.ctx) return;
+        this.playNoise(0.36, 900, 0.095);
+        this.playTone(540, 120, 0.34, 'sine', 0.11, 0);
+        this.playTone(760, 180, 0.28, 'triangle', 0.08, 0.05);
       }
 
-      cacaSpotPlayer() {
-        this.playTone(680, 1120, 0.09, 'sawtooth', 0.075);
+      playSpawn() {
+        this.playTone(220, 580, 0.14, 'triangle', 0.05);
       }
 
       hurt() {
@@ -965,6 +1219,11 @@
 
     const audio = new ArcadeAudio();
 
+    hudMenuBtn.addEventListener('click', () => {
+      audio.init();
+      openMainMenu();
+    });
+
     soundBtn.addEventListener('click', () => {
       audio.init();
       const on = audio.toggle();
@@ -972,9 +1231,14 @@
       soundLabel.textContent = on ? 'Son ON' : 'Son OFF';
     });
 
+    window.addEventListener('pointerdown', () => {
+      audio.unlockOnGesture();
+    }, { passive: true });
+
     const keys = {};
 
     window.addEventListener('keydown', (e) => {
+      audio.unlockOnGesture();
       keys[e.code] = true;
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
         e.preventDefault();
@@ -989,7 +1253,7 @@
       const code = btn.dataset.key;
       const press = (ev) => {
         ev.preventDefault();
-        audio.init();
+        audio.unlockOnGesture();
         keys[code] = true;
         btn.classList.add('pressed');
       };
@@ -1004,11 +1268,310 @@
       btn.addEventListener('pointercancel', release);
     });
 
+    function drawKnifeIconShape(c, scale = 1) {
+      c.save();
+      c.scale(scale, scale);
+      c.rotate(-0.55);
+
+      const bladeGrad = c.createLinearGradient(-16, -5, 18, 4);
+      bladeGrad.addColorStop(0, '#cbd5e1');
+      bladeGrad.addColorStop(0.55, '#f8fafc');
+      bladeGrad.addColorStop(1, '#e2e8f0');
+
+      c.fillStyle = bladeGrad;
+      c.strokeStyle = '#090d16';
+      c.lineWidth = 2.1;
+      c.beginPath();
+      c.moveTo(-2, -3.5);
+      c.lineTo(15, -3.5);
+      c.quadraticCurveTo(21, -2.5, 22, 2.5);
+      c.lineTo(-2, 2.5);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#fbbf24';
+      c.beginPath();
+      c.roundRect(-5, -5.5, 4, 11, 1.5);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#dc2626';
+      c.beginPath();
+      c.roundRect(-18, -3.5, 13.5, 7, 3);
+      c.fill();
+      c.stroke();
+
+      c.restore();
+    }
+
+    function drawKnifePickup(c, pickup, time) {
+      if (!pickup) return;
+      const pulse = 1 + Math.sin(time * 8.5) * 0.08;
+      const floatY = Math.sin(time * 4.8) * 4;
+      const ratio = Math.max(0, Math.min(1, pickup.timer / BONUS_PICKUP_DURATION));
+
+      c.save();
+      c.translate(pickup.x, pickup.y + floatY);
+
+      const glow = c.createRadialGradient(0, 0, 4, 0, 0, 35 * pulse);
+      glow.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+      glow.addColorStop(0.65, 'rgba(239, 68, 68, 0.2)');
+      glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      c.fillStyle = glow;
+      c.beginPath();
+      c.arc(0, 0, 35 * pulse, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      c.lineWidth = 3.5;
+      c.beginPath();
+      c.arc(0, 0, 23, 0, Math.PI * 2);
+      c.stroke();
+
+      c.strokeStyle = ratio > 0.35 ? '#fde047' : '#ef4444';
+      c.lineWidth = 3.5;
+      c.beginPath();
+      c.arc(0, 0, 23, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * ratio);
+      c.stroke();
+
+      c.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      c.strokeStyle = '#fde047';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(0, 0, 19.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      drawKnifeIconShape(c, 0.85);
+
+      c.font = '800 10px Bungee, sans-serif';
+      c.textAlign = 'center';
+      c.lineWidth = 3.5;
+      c.strokeStyle = '#090d16';
+      const tag = `COUTEAU ${pickup.timer.toFixed(1)}s`;
+      c.strokeText(tag, 0, -29);
+      c.fillStyle = '#fde047';
+      c.fillText(tag, 0, -29);
+
+      c.restore();
+    }
+
+    function drawPullChainPickup(c, pickup, time) {
+      if (!pickup) return;
+      const sway = Math.sin(time * 5.4) * 0.14;
+      const chainLen = 28;
+      const ratio = Math.max(0, Math.min(1, pickup.timer / BONUS_PICKUP_DURATION));
+
+      c.save();
+      c.translate(pickup.x, pickup.y);
+
+      c.fillStyle = '#94a3b8';
+      c.strokeStyle = '#090d16';
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.roundRect(-6, -3, 12, 6, 2);
+      c.fill();
+      c.stroke();
+
+      c.rotate(sway);
+
+      const links = 5;
+      for (let i = 0; i < links; i++) {
+        const ly = 4 + (i * (chainLen - 8)) / (links - 1);
+        c.strokeStyle = i % 2 === 0 ? '#e2e8f0' : '#94a3b8';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.ellipse(0, ly, i % 2 === 0 ? 3.2 : 1.8, 3.4, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+
+      const handleY = chainLen;
+      c.strokeStyle = '#cbd5e1';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.arc(0, handleY, 4.2, 0, Math.PI * 2);
+      c.stroke();
+
+      const handleGrad = c.createLinearGradient(-6, handleY + 4, 6, handleY + 18);
+      handleGrad.addColorStop(0, '#ffffff');
+      handleGrad.addColorStop(0.65, '#e2e8f0');
+      handleGrad.addColorStop(1, '#94a3b8');
+
+      c.fillStyle = handleGrad;
+      c.strokeStyle = '#090d16';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(-4.5, handleY + 4);
+      c.lineTo(4.5, handleY + 4);
+      c.quadraticCurveTo(7.5, handleY + 11, 5.5, handleY + 17);
+      c.quadraticCurveTo(0, handleY + 19.5, -5.5, handleY + 17);
+      c.quadraticCurveTo(-7.5, handleY + 11, -4.5, handleY + 4);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.strokeStyle = ratio > 0.35 ? '#38bdf8' : '#f59e0b';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.arc(0, handleY + 11, 14, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * ratio);
+      c.stroke();
+
+      c.font = '800 9.5px Bungee, sans-serif';
+      c.textAlign = 'center';
+      c.lineWidth = 3.2;
+      c.strokeStyle = '#090d16';
+      c.strokeText(`CHAÎNE ${pickup.timer.toFixed(1)}s`, 0, handleY + 31);
+      c.fillStyle = '#7dd3fc';
+      c.fillText(`CHAÎNE ${pickup.timer.toFixed(1)}s`, 0, handleY + 31);
+
+      c.restore();
+    }
+
+    function drawCassouletPlateShape(c, scale = 1) {
+      c.save();
+      c.scale(scale, scale);
+
+      c.fillStyle = '#e2e8f0';
+      c.strokeStyle = '#090d16';
+      c.lineWidth = 2.1;
+      c.beginPath();
+      c.ellipse(0, 3, 21, 9.5, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#f8fafc';
+      c.beginPath();
+      c.ellipse(0, 1.2, 16.5, 6.8, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      const stewGrad = c.createRadialGradient(-3, -4, 2, 0, 0, 15);
+      stewGrad.addColorStop(0, '#f59e0b');
+      stewGrad.addColorStop(0.65, '#b45309');
+      stewGrad.addColorStop(1, '#78350f');
+      c.fillStyle = stewGrad;
+      c.beginPath();
+      c.ellipse(0, 0.5, 13.5, 5.2, 0, Math.PI, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#fef9c3';
+      c.strokeStyle = '#713f12';
+      c.lineWidth = 1.1;
+      const beans = [
+        [-6, -1.5], [-1.5, -2.5], [3.5, -1.8], [-3.5, 0.5], [2, 0.6], [6.5, -0.5]
+      ];
+      for (const [bx, by] of beans) {
+        c.beginPath();
+        c.ellipse(bx, by, 2.3, 1.4, 0.25, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+
+      c.fillStyle = '#991b1b';
+      c.strokeStyle = '#450a0a';
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.ellipse(0, -4.5, 5.5, 2.5, -0.15, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.restore();
+    }
+
+    function drawCassouletPickup(c, pickup, time) {
+      if (!pickup) return;
+      const pulse = 1 + Math.sin(time * 8.5) * 0.08;
+      const floatY = Math.sin(time * 4.8) * 4;
+      const ratio = Math.max(0, Math.min(1, pickup.timer / BONUS_PICKUP_DURATION));
+
+      c.save();
+      c.translate(pickup.x, pickup.y + floatY);
+
+      const glow = c.createRadialGradient(0, 0, 4, 0, 0, 35 * pulse);
+      glow.addColorStop(0, 'rgba(163, 230, 53, 0.48)');
+      glow.addColorStop(0.65, 'rgba(251, 191, 36, 0.22)');
+      glow.addColorStop(1, 'rgba(132, 204, 22, 0)');
+      c.fillStyle = glow;
+      c.beginPath();
+      c.arc(0, 0, 35 * pulse, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      c.lineWidth = 3.5;
+      c.beginPath();
+      c.arc(0, 0, 23, 0, Math.PI * 2);
+      c.stroke();
+
+      c.strokeStyle = ratio > 0.35 ? '#a3e635' : '#f97316';
+      c.lineWidth = 3.5;
+      c.beginPath();
+      c.arc(0, 0, 23, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * ratio);
+      c.stroke();
+
+      c.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      c.strokeStyle = '#a3e635';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(0, 0, 19.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      drawCassouletPlateShape(c, 0.85);
+
+      c.font = '800 10px Bungee, sans-serif';
+      c.textAlign = 'center';
+      c.lineWidth = 3.5;
+      c.strokeStyle = '#090d16';
+      const tag = `CASSOULET ${pickup.timer.toFixed(1)}s`;
+      c.strokeText(tag, 0, -29);
+      c.fillStyle = '#bef264';
+      c.fillText(tag, 0, -29);
+
+      c.restore();
+    }
+
+    function drawCassouletFartCloud(c, x, y, facingDir, time, active) {
+      if (!active) return;
+      const dir = facingDir || 1;
+      const behindX = -dir * 13;
+      const behindY = -12;
+      const puffWave = Math.sin(time * 24) * 2.2;
+
+      c.save();
+      c.translate(behindX, behindY + puffWave);
+
+      const cloudGrad = c.createRadialGradient(0, 0, 2, 0, 0, 17);
+      cloudGrad.addColorStop(0, 'rgba(190, 242, 100, 0.92)');
+      cloudGrad.addColorStop(0.55, 'rgba(74, 222, 128, 0.72)');
+      cloudGrad.addColorStop(1, 'rgba(34, 197, 94, 0)');
+      c.fillStyle = cloudGrad;
+      c.beginPath();
+      c.arc(0, 0, 15, 0, Math.PI * 2);
+      c.arc(-dir * 7, 2, 10, 0, Math.PI * 2);
+      c.arc(-dir * 4, -6, 9, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#dcfce7';
+      c.strokeStyle = '#15803d';
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.arc(0, 0, 6.2, 0, Math.PI * 2);
+      c.arc(-dir * 6.5, 2.5, 4.8, 0, Math.PI * 2);
+      c.arc(-dir * 3.5, -5.5, 4.2, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.restore();
+    }
+
     function drawStartBustPortrait(c, time) {
       c.clearRect(0, 0, startBustCanvas.width, startBustCanvas.height);
       c.save();
-      const bob = Math.sin(time * 3.2) * 2.5;
-      c.translate(110, 174 + bob);
+      const bob = Math.sin(time * 3.2) * 3;
+      c.translate(150, 245 + bob);
+      c.scale(1.35, 1.35);
 
       c.fillStyle = '#dc2626';
       c.strokeStyle = '#090d16';
@@ -1357,10 +1920,16 @@
       c.translate(x, y);
 
       if (ready) {
-        const glowRadius = 52 + Math.sin(time * 8) * 7;
+        const glowRadius = 58 + Math.sin(time * 8) * 8;
         const grad = c.createRadialGradient(0, -18, 6, 0, -18, glowRadius);
-        grad.addColorStop(0, stageMode === 'ROUGAIL' ? 'rgba(251, 146, 60, 0.55)' : 'rgba(239, 68, 68, 0.62)');
-        grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        if (stageMode === 'ROUGAIL') {
+          grad.addColorStop(0, 'rgba(251, 146, 60, 0.52)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(255, 59, 31, 0.72)');
+          grad.addColorStop(0.55, 'rgba(249, 115, 22, 0.28)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        }
         c.fillStyle = grad;
         c.beginPath();
         c.arc(0, -18, glowRadius, 0, Math.PI * 2);
@@ -1368,51 +1937,177 @@
       }
 
       if (stageMode === 'ROUGAIL') {
-        c.fillStyle = '#334155';
-        c.strokeStyle = '#f8fafc';
+        const lidChatterX = ready ? Math.sin(time * 66) * 2.4 : 0;
+        const lidChatterY = ready ? Math.cos(time * 54) * 1.4 - 1.5 : 0;
+
+        c.fillStyle = '#991b1b';
+        c.strokeStyle = '#3b0707';
         c.lineWidth = 2;
+        for (const side of [-1, 1]) {
+          c.beginPath();
+          c.roundRect(side > 0 ? 25 : -33, -23, 8, 6, 3);
+          c.fill();
+          c.stroke();
+        }
+
+        const potGrad = c.createLinearGradient(0, -26, 0, 0);
+        potGrad.addColorStop(0, '#ef4444');
+        potGrad.addColorStop(0.55, '#b91c1c');
+        potGrad.addColorStop(1, '#650d0d');
+        c.fillStyle = potGrad;
+        c.strokeStyle = '#3b0707';
+        c.lineWidth = 2.2;
         c.beginPath();
-        c.roundRect(-27, -26, 54, 21, 7);
+        c.moveTo(-26, -25);
+        c.lineTo(26, -25);
+        c.quadraticCurveTo(28, -4, 18, 0);
+        c.lineTo(-18, 0);
+        c.quadraticCurveTo(-28, -4, -26, -25);
+        c.closePath();
         c.fill();
         c.stroke();
 
-        const lidHop = ready ? Math.abs(Math.sin(time * 9)) * 10 + 3 : 0;
-        c.fillStyle = '#475569';
+        c.fillStyle = 'rgba(255, 255, 255, 0.24)';
         c.beginPath();
-        c.roundRect(-29, -35 - lidHop, 58, 8, 4);
+        c.ellipse(-15, -13, 3.2, 8.5, -0.1, 0, Math.PI * 2);
+        c.ellipse(-7, -11, 1.8, 5.5, -0.08, 0, Math.PI * 2);
         c.fill();
-        c.stroke();
-      } else {
-        c.fillStyle = '#1e293b';
-        c.strokeStyle = '#f8fafc';
-        c.lineWidth = 2;
+
+        if (ready) {
+          for (let s = 0; s < 6; s++) {
+            const prog = ((time * 1.15 + s * 0.17) % 1);
+            const side = s % 2 === 0 ? -1 : 1;
+            const steamX = side * (16 + prog * 16 + Math.sin(time * 7 + s) * 3);
+            const steamY = -25 - prog * 24;
+            const steamR = (4.5 + prog * 6.5) * (1 - prog * 0.25);
+            c.save();
+            c.globalAlpha = Math.max(0, (1 - prog) * 0.65);
+            c.fillStyle = s % 2 === 0 ? '#f8fafc' : '#e2e8f0';
+            c.beginPath();
+            c.arc(steamX, steamY, steamR, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+          }
+        }
+
+        c.save();
+        c.translate(lidChatterX, lidChatterY);
+        const lidGrad = c.createLinearGradient(0, -35, 0, -24);
+        lidGrad.addColorStop(0, '#dc2626');
+        lidGrad.addColorStop(1, '#991b1b');
+        c.fillStyle = lidGrad;
+        c.strokeStyle = '#3b0707';
+        c.lineWidth = 2.1;
         c.beginPath();
-        c.roundRect(-28, -10, 56, 10, 4);
+        c.moveTo(-29, -24);
+        c.quadraticCurveTo(-24, -34, 0, -34);
+        c.quadraticCurveTo(24, -34, 29, -24);
+        c.closePath();
         c.fill();
         c.stroke();
 
         c.fillStyle = '#334155';
-        c.beginPath();
-        c.roundRect(-27, -42, 54, 10, 4);
-        c.fill();
-        c.stroke();
-
-        c.fillStyle = ready ? '#ff1e00' : '#7f1d1d';
-        c.fillRect(-16, -35, 32, 4);
-
-        c.fillStyle = '#facc15';
-        c.strokeStyle = '#b45309';
+        c.strokeStyle = '#0f172a';
         c.lineWidth = 1.6;
         c.beginPath();
-        c.roundRect(-14, -18, 28, 7, 3);
+        c.roundRect(-4.5, -42, 9, 8, 2);
         c.fill();
         c.stroke();
+        c.beginPath();
+        c.ellipse(0, -42.5, 7, 2.5, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.restore();
+      } else {
+        c.fillStyle = '#334155';
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.roundRect(-34, -14, 10, 4.5, 1.5);
+        c.roundRect(24, -14, 10, 4.5, 1.5);
+        c.roundRect(-5, -4, 10, 5.5, 1.5);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = '#1e293b';
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.ellipse(0, -8, 26, 8, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        c.strokeStyle = '#cbd5e1';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.ellipse(0, -13, 24, 6.5, 0, 0, Math.PI * 2);
+        c.stroke();
+
+        c.fillStyle = '#ef4444';
+        c.beginPath();
+        c.arc(17, -6, 2.4, 0, Math.PI * 2);
+        c.fill();
+
+        if (ready) {
+          const coilPulse = 0.78 + Math.sin(time * 16) * 0.22;
+          c.save();
+          c.strokeStyle = `rgba(255, 36, 15, ${coilPulse})`;
+          c.lineWidth = 3.2;
+          c.shadowColor = '#ff2a00';
+          c.shadowBlur = 12;
+          c.beginPath();
+          c.moveTo(-18, -14);
+          c.lineTo(18, -14);
+          c.moveTo(-12, -17);
+          c.lineTo(12, -17);
+          c.stroke();
+
+          c.fillStyle = `rgba(255, 70, 20, ${0.35 + Math.sin(time * 14) * 0.15})`;
+          c.beginPath();
+          c.ellipse(0, -15, 22, 5.5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        c.fillStyle = '#27303f';
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.ellipse(0, -23, 27, 8.5, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = 'rgba(226, 232, 240, 0.18)';
+        c.beginPath();
+        c.ellipse(-9, -24, 11, 3.2, -0.05, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#0f172a';
+        c.lineWidth = 1.4;
+        for (let rx = 2; rx <= 20; rx += 4.5) {
+          c.beginPath();
+          c.moveTo(rx, -27);
+          c.lineTo(rx - 4, -19);
+          c.stroke();
+        }
+      }
+
+      if (ready) {
+        const hop = Math.sin(time * 8) * 3;
+        c.save();
+        c.font = '800 13px Bungee, sans-serif';
+        c.textAlign = 'center';
+        c.lineWidth = 4;
+        c.strokeStyle = '#090d16';
+        c.strokeText('À TABLE !', 0, -54 + hop);
+        c.fillStyle = '#fde047';
+        c.fillText('À TABLE !', 0, -54 + hop);
+        c.restore();
       }
 
       c.restore();
     }
 
-    // Cuvette de toilettes vue de face avec lunette relevée et vibration d'alerte avant apparition
     function drawToiletBowl(c, x, y, pulseFlash, time, alertTimer = 0) {
       c.save();
       const vibX = alertTimer > 0 ? Math.sin(time * 68) * 4.5 : 0;
@@ -1425,69 +2120,155 @@
         c.strokeStyle = '#fbbf24';
         c.lineWidth = 2.6;
         c.beginPath();
-        c.arc(0, -24, 34 + Math.sin(time * 28) * 3, 0, Math.PI * 2);
+        c.arc(0, -28, 36 + Math.sin(time * 28) * 3, 0, Math.PI * 2);
         c.stroke();
         c.restore();
       }
 
-      // Réservoir arrière vu de face
-      c.fillStyle = '#e2e8f0';
-      c.strokeStyle = '#0f172a';
-      c.lineWidth = 2.2;
+      c.fillStyle = 'rgba(0, 0, 0, 0.35)';
       c.beginPath();
-      c.roundRect(-17, -48, 34, 23, 5);
+      c.ellipse(0, 0.5, 16, 3.2, 0, 0, Math.PI * 2);
       c.fill();
-      c.stroke();
 
-      // Bouton de chasse d'eau chromé
+      const porcLight = '#ffffff';
+      const porcMid = '#f1f5f9';
+      const porcShade = '#cbd5e1';
+      const porcDeep = '#94a3b8';
+      const outline = '#0f172a';
+
       c.fillStyle = '#cbd5e1';
+      c.strokeStyle = outline;
+      c.lineWidth = 1.6;
       c.beginPath();
-      c.roundRect(-7, -52, 14, 4, 2);
+      c.roundRect(-21, -55, 7, 3.5, 1.5);
       c.fill();
       c.stroke();
 
-      // Lunette relevée à la verticale derrière la cuvette
-      c.fillStyle = '#f1f5f9';
+      const tankGrad = c.createLinearGradient(-15, 0, 15, 0);
+      tankGrad.addColorStop(0, porcShade);
+      tankGrad.addColorStop(0.28, porcLight);
+      tankGrad.addColorStop(0.78, porcMid);
+      tankGrad.addColorStop(1, porcShade);
+
+      c.fillStyle = tankGrad;
+      c.strokeStyle = outline;
+      c.lineWidth = 2.1;
       c.beginPath();
-      c.ellipse(0, -34, 15, 11, 0, 0, Math.PI * 2);
+      c.roundRect(-14.5, -59, 29, 25, [4, 4, 2, 2]);
       c.fill();
       c.stroke();
 
-      c.fillStyle = '#0f172a';
+      c.fillStyle = porcLight;
       c.beginPath();
-      c.ellipse(0, -34, 9.5, 6.5, 0, 0, Math.PI * 2);
+      c.roundRect(-15.5, -60.5, 31, 4.2, 2);
       c.fill();
+      c.stroke();
 
-      // Pied / base de la cuvette
-      c.fillStyle = '#cbd5e1';
+      const lidGrad = c.createLinearGradient(-11, -63, 11, -24);
+      lidGrad.addColorStop(0, porcLight);
+      lidGrad.addColorStop(0.65, porcMid);
+      lidGrad.addColorStop(1, porcShade);
+
+      c.fillStyle = lidGrad;
+      c.strokeStyle = outline;
+      c.lineWidth = 2.1;
       c.beginPath();
-      c.moveTo(-11, -10);
-      c.lineTo(11, -10);
-      c.lineTo(15, 0);
-      c.lineTo(-15, 0);
+      c.ellipse(0, -43.5, 11.2, 18.5, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.strokeStyle = porcDeep;
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.ellipse(0, -43.5, 9.2, 16.2, 0, 0, Math.PI * 2);
+      c.stroke();
+
+      for (const side of [-1, 1]) {
+        c.fillStyle = porcLight;
+        c.strokeStyle = outline;
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.arc(side * 5.2, -52.5, 1.8, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+
+      c.fillStyle = porcMid;
+      c.strokeStyle = outline;
+      c.lineWidth = 1.7;
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.roundRect(side > 0 ? 3.5 : -9.5, -26.5, 6, 4.2, 1.5);
+        c.fill();
+        c.stroke();
+      }
+
+      const pedGrad = c.createLinearGradient(-13, 0, 13, 0);
+      pedGrad.addColorStop(0, porcShade);
+      pedGrad.addColorStop(0.35, porcLight);
+      pedGrad.addColorStop(0.8, porcMid);
+      pedGrad.addColorStop(1, porcDeep);
+
+      c.fillStyle = pedGrad;
+      c.strokeStyle = outline;
+      c.lineWidth = 2.1;
+      c.beginPath();
+      c.moveTo(-8.2, -16);
+      c.quadraticCurveTo(-5.8, -8, -11.5, -1.5);
+      c.quadraticCurveTo(-12.5, 0.5, -9, 0.5);
+      c.lineTo(9, 0.5);
+      c.quadraticCurveTo(12.5, 0.5, 11.5, -1.5);
+      c.quadraticCurveTo(5.8, -8, 8.2, -16);
       c.closePath();
       c.fill();
       c.stroke();
 
-      // Cuvette frontale
-      c.fillStyle = '#ffffff';
+      const bowlGrad = c.createRadialGradient(-5, -18, 2, 0, -15, 18);
+      bowlGrad.addColorStop(0, porcLight);
+      bowlGrad.addColorStop(0.65, porcMid);
+      bowlGrad.addColorStop(1, porcShade);
+
+      c.fillStyle = bowlGrad;
+      c.strokeStyle = outline;
+      c.lineWidth = 2.1;
       c.beginPath();
-      c.ellipse(0, -15, 19, 10.5, 0, 0, Math.PI * 2);
+      c.moveTo(-16.5, -22);
+      c.quadraticCurveTo(-18, -11, -8.5, -9);
+      c.lineTo(8.5, -9);
+      c.quadraticCurveTo(18, -11, 16.5, -22);
+      c.closePath();
       c.fill();
       c.stroke();
 
-      // Eau dans la cuvette
-      c.fillStyle = alertTimer > 0 || pulseFlash > 0 ? '#78350f' : '#38bdf8';
+      c.fillStyle = porcLight;
+      c.strokeStyle = outline;
+      c.lineWidth = 2.1;
       c.beginPath();
-      c.ellipse(0, -15, 12.5, 5.5, 0, 0, Math.PI * 2);
+      c.ellipse(0, -22.5, 17.5, 6.2, 0, 0, Math.PI * 2);
       c.fill();
+      c.stroke();
+
+      c.fillStyle = alertTimer > 0 || pulseFlash > 0 ? '#78350f' : '#cbd5e1';
+      c.strokeStyle = outline;
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.ellipse(0, -22.2, 10.5, 3.3, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      c.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      c.lineWidth = 1.5;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(-12.5, -17.5);
+      c.quadraticCurveTo(-13, -13.5, -10.5, -11.5);
+      c.stroke();
 
       c.restore();
     }
 
     function drawHeroCharacter(c, x, y, options = {}) {
       const {
-        lookDir = 0,
         facingDir = 1,
         walkCycle = 0,
         isJumping = false,
@@ -1496,6 +2277,7 @@
         throwPhase = 'NONE',
         throwDir = 1,
         nauseous = false,
+        knifeActive = false,
         lickTimer = 0,
         victoryPose = false,
         time = 0,
@@ -1521,6 +2303,14 @@
       const bobY = victoryPose ? victoryHop : (isJumping ? -2 : isClimbing ? Math.sin(walkCycle * 2) * 1.5 : Math.abs(Math.sin(walkCycle)) * -1.6);
       c.translate(x + nauseaSway, y + bobY);
       c.scale(scale, scale);
+
+      if (knifeActive) {
+        c.strokeStyle = 'rgba(253, 224, 71, 0.72)';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.ellipse(0, -18, 15, 22, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
 
       if (!isJumping) {
         c.fillStyle = nauseous ? 'rgba(134, 239, 172, 0.42)' : 'rgba(0, 0, 0, 0.38)';
@@ -1596,6 +2386,8 @@
         rightArmAngle = -2.25;
       } else if (throwPhase === 'RELEASE') {
         rightArmAngle = 1.18;
+      } else if (knifeActive) {
+        rightArmAngle = -0.95 + Math.sin(time * 14) * 0.12;
       }
       c.rotate(rightArmAngle);
       c.fillStyle = '#141419';
@@ -1624,8 +2416,28 @@
         c.moveTo(1.5, 0);
         c.lineTo(5.5, -12.5);
         c.stroke();
+      } else if (knifeActive && throwPhase === 'NONE') {
+        c.save();
+        c.translate(0, 4);
+        c.rotate(1.1);
+        c.fillStyle = '#dc2626';
+        c.strokeStyle = '#090d16';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.roundRect(-2, -10, 4, 8, 1.5);
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.moveTo(-2, -10);
+        c.lineTo(2, -10);
+        c.lineTo(0, -21);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.restore();
       } else if (throwPhase === 'WINDUP' || throwPhase === 'RELEASE') {
-        c.strokeStyle = '#e2e8f0';
+        c.strokeStyle = knifeActive ? '#fde047' : '#e2e8f0';
         c.lineWidth = 2.2;
         c.beginPath();
         c.moveTo(0, 0);
@@ -1679,7 +2491,6 @@
       c.stroke();
 
       if (isClimbing && !victoryPose) {
-        // Héros vu de dos lorsqu'il monte ou descend une échelle
         c.fillStyle = '#18181b';
         c.beginPath();
         c.arc(0, 0.5, 8.2, 0, Math.PI * 2);
@@ -1856,173 +2667,402 @@
       const bounceWave = Math.sin(time * (isFurious ? 15 : 8.5) + v.phase);
       const m = Math.max(0, Math.min(1, meltProgress));
       const fallBackAngle = isDeadMelting ? -(v.dir || 1) * Math.min(1.38, m * 1.45) : 0;
-      const scaleX = isDeadMelting ? 1 + m * 0.55 : (1 + bounceWave * 0.15);
-      const scaleY = isDeadMelting ? Math.max(0.45, 1 - m * 0.42) : (1 - bounceWave * 0.14);
-      const meltDropY = isDeadMelting ? m * (r * 0.35) : Math.max(0, -bounceWave) * 6;
+      const scaleX = isDeadMelting ? 1 + m * 0.55 : (1 + bounceWave * 0.11);
+      const scaleY = isDeadMelting ? Math.max(0.45, 1 - m * 0.42) : (1 - bounceWave * 0.10);
+      const meltDropY = isDeadMelting ? m * (r * 0.35) : Math.max(0, -bounceWave) * 5;
 
       c.translate(0, meltDropY);
       if (fallBackAngle !== 0) c.rotate(fallBackAngle);
       c.scale(scaleX, scaleY);
 
-      if (!isDeadMelting) {
-        c.strokeStyle = isFurious ? 'rgba(239, 68, 68, 0.82)' : 'rgba(163, 230, 53, 0.36)';
-        c.lineWidth = 3.2;
+      if (isFurious && !isDeadMelting) {
+        c.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+        c.lineWidth = 3.5;
         c.beginPath();
-        c.arc(0, 0, r + 13 + bounceWave * 3, 0, Math.PI * 2);
+        c.arc(0, 0, r + 14 + bounceWave * 3, 0, Math.PI * 2);
         c.stroke();
       }
 
-      const swing = isDeadMelting ? 0.55 : Math.sin(time * (isFurious ? 16 : 9)) * 0.28;
+      c.fillStyle = 'rgba(0, 0, 0, 0.38)';
+      c.beginPath();
+      c.ellipse(0, r * 0.96, r * 1.24, r * 0.22, 0, 0, Math.PI * 2);
+      c.fill();
+
+      const colHighlight = isFurious ? '#a8472e' : '#855334';
+      const colMid       = isFurious ? '#7a2c1b' : '#5e3720';
+      const colShadow    = isFurious ? '#42130a' : '#331b0e';
+      const colOutline   = '#211007';
+
+      const makeTierGradient = (cy, rx, ry) => {
+        const g = c.createRadialGradient(-rx * 0.26, cy - ry * 0.36, rx * 0.08, 0, cy, Math.max(rx, ry) * 1.15);
+        g.addColorStop(0, colHighlight);
+        g.addColorStop(0.52, colMid);
+        g.addColorStop(1, colShadow);
+        return g;
+      };
+
+      const armBob = isDeadMelting ? 0.35 : Math.sin(time * (isFurious ? 15 : 8.5)) * 0.14;
       for (const side of [-1, 1]) {
         c.save();
-        c.translate(side * r * 0.92, r * 0.16);
-        c.rotate(side * (0.35 + swing));
-        c.fillStyle = '#4a2108';
-        c.strokeStyle = '#a3e635';
-        c.lineWidth = 2.2;
+        c.scale(side, 1);
+
+        const shoulderX = r * 0.86;
+        const shoulderY = r * 0.04;
+        const elbowX = r * 1.34;
+        const elbowY = -r * 0.05 + armBob * 12;
+        const wristX = r * 1.46;
+        const wristY = r * 0.44 + armBob * 18;
+
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.strokeStyle = colOutline;
+        c.lineWidth = r * 0.18;
         c.beginPath();
-        c.roundRect(side > 0 ? 0 : -26, -7, 26, 14, 7);
+        c.moveTo(shoulderX, shoulderY);
+        c.lineTo(elbowX, elbowY);
+        c.lineTo(wristX, wristY);
+        c.stroke();
+
+        c.strokeStyle = colMid;
+        c.lineWidth = r * 0.135;
+        c.beginPath();
+        c.moveTo(shoulderX, shoulderY);
+        c.lineTo(elbowX, elbowY);
+        c.lineTo(wristX, wristY);
+        c.stroke();
+
+        c.strokeStyle = colHighlight;
+        c.lineWidth = r * 0.045;
+        c.beginPath();
+        c.moveTo(shoulderX + 2, shoulderY - 2);
+        c.lineTo(elbowX, elbowY - 2);
+        c.lineTo(wristX - 1, wristY - 2);
+        c.stroke();
+
+        c.save();
+        c.translate(wristX, wristY + r * 0.04);
+        c.rotate(-0.18);
+        c.fillStyle = colMid;
+        c.strokeStyle = colOutline;
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.roundRect(-r * 0.12, -r * 0.11, r * 0.24, r * 0.24, r * 0.08);
         c.fill();
         c.stroke();
 
-        const tipX = side > 0 ? 24 : -24;
-        c.fillStyle = '#7f1d1d';
-        c.strokeStyle = '#1c0a02';
-        c.lineWidth = 2.2;
+        c.fillStyle = colHighlight;
         c.beginPath();
-        c.moveTo(tipX, -7);
-        c.quadraticCurveTo(tipX + side * 15, -3, tipX + side * 6, 13);
-        c.quadraticCurveTo(tipX + side * 3, 2, tipX, 6);
-        c.closePath();
+        c.ellipse(-r * 0.02, -r * 0.04, r * 0.07, r * 0.045, 0, 0, Math.PI * 2);
         c.fill();
+
+        c.strokeStyle = colOutline;
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(-r * 0.04, -r * 0.02);
+        c.lineTo(-r * 0.04, r * 0.09);
+        c.moveTo(r * 0.02, -r * 0.02);
+        c.lineTo(r * 0.02, r * 0.09);
+        c.moveTo(-r * 0.10, -r * 0.02);
+        c.quadraticCurveTo(-r * 0.01, r * 0.02, -r * 0.06, r * 0.09);
         c.stroke();
+        c.restore();
+
         c.restore();
       }
 
-      c.fillStyle = '#5c280a';
-      c.strokeStyle = isDeadMelting ? '#a3e635' : (isFurious ? '#ff3b30' : '#84cc16');
-      c.lineWidth = 3;
+      c.lineWidth = 2.6;
+      c.strokeStyle = colOutline;
 
+      const b1Y = r * 0.50;
+      const b1Rx = r * 1.24;
+      const b1Ry = r * 0.46;
+      c.fillStyle = makeTierGradient(b1Y, b1Rx, b1Ry);
       c.beginPath();
-      c.ellipse(0, r * 0.46, r * 1.24, r * 0.56, 0, 0, Math.PI * 2);
+      c.ellipse(0, b1Y, b1Rx, b1Ry, 0, 0, Math.PI * 2);
       c.fill();
       c.stroke();
 
+      c.fillStyle = 'rgba(255, 224, 198, 0.12)';
       c.beginPath();
-      c.ellipse(0, r * 0.02, r * 1.02, r * 0.48, bounceWave * 0.05, 0, Math.PI * 2);
+      c.ellipse(-b1Rx * 0.34, b1Y - b1Ry * 0.25, b1Rx * 0.42, b1Ry * 0.16, -0.1, 0, Math.PI * 2);
+      c.fill();
+
+      const b2Y = r * 0.03;
+      const b2Rx = r * 1.00;
+      const b2Ry = r * 0.52;
+      c.fillStyle = makeTierGradient(b2Y, b2Rx, b2Ry);
+      c.beginPath();
+      c.ellipse(0, b2Y, b2Rx, b2Ry, bounceWave * 0.03, 0, Math.PI * 2);
       c.fill();
       c.stroke();
 
+      const b3Y = -r * 0.50;
+      const b3Rx = r * 0.72;
+      const b3Ry = r * 0.35;
+      c.fillStyle = makeTierGradient(b3Y, b3Rx, b3Ry);
       c.beginPath();
-      c.ellipse(0, -r * 0.44, r * 0.74, r * 0.38, -bounceWave * 0.05, 0, Math.PI * 2);
+      c.ellipse(0, b3Y, b3Rx, b3Ry, -bounceWave * 0.03, 0, Math.PI * 2);
       c.fill();
       c.stroke();
 
+      const tipGrad = c.createRadialGradient(-r * 0.1, -r * 1.02, r * 0.04, 0, -r * 0.96, r * 0.55);
+      tipGrad.addColorStop(0, colHighlight);
+      tipGrad.addColorStop(0.6, colMid);
+      tipGrad.addColorStop(1, colShadow);
+      c.fillStyle = tipGrad;
       c.beginPath();
-      c.moveTo(-r * 0.24, -r * 0.72);
-      c.quadraticCurveTo(r * 0.65, -r * 1.22, r * 0.22, -r * 1.38);
-      c.quadraticCurveTo(-r * 0.14, -r * 1.15, r * 0.24, -r * 0.72);
+      c.moveTo(-r * 0.42, -r * 0.72);
+      c.quadraticCurveTo(-r * 0.44, -r * 1.04, -r * 0.08, -r * 1.15);
+      c.quadraticCurveTo(r * 0.12, -r * 1.24, r * 0.06, -r * 1.38);
+      c.quadraticCurveTo(r * 0.28, -r * 1.28, r * 0.24, -r * 1.06);
+      c.quadraticCurveTo(r * 0.44, -r * 0.94, r * 0.40, -r * 0.72);
+      c.quadraticCurveTo(0, -r * 0.64, -r * 0.42, -r * 0.72);
       c.closePath();
       c.fill();
       c.stroke();
 
-      c.fillStyle = '#a3e635';
-      const drip1 = (time * 20) % 14;
-      const drip2 = ((time * 16) + 6) % 14;
-      c.beginPath();
-      c.roundRect(-r * 0.76, r * 0.34, 6.5, 9 + (isDeadMelting ? 9 : drip1 * 0.55), 3.2);
-      c.roundRect(r * 0.54, r * 0.36, 6, 8 + (isDeadMelting ? 10 : drip2 * 0.55), 3);
-      c.fill();
+      const eyeR = r * 0.22;
+      const leftEyeX = -r * 0.30;
+      const rightEyeX = r * 0.30;
+      const eyeY = -r * 0.22;
+      const gazeDir = v.dir || 1;
 
-      c.strokeStyle = '#d97706';
-      c.lineWidth = 2.6;
+      for (const [idx, ex] of [leftEyeX, rightEyeX].entries()) {
+        const isLeft = idx === 0;
+        c.fillStyle = colShadow;
+        c.beginPath();
+        c.arc(ex, eyeY + 2, eyeR * 1.08, 0, Math.PI * 2);
+        c.fill();
+
+        if (isDeadMelting) {
+          c.fillStyle = '#f8fafc';
+          c.strokeStyle = colOutline;
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          c.strokeStyle = '#ff001e';
+          c.lineWidth = 4;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(ex - eyeR * 0.58, eyeY - eyeR * 0.58);
+          c.lineTo(ex + eyeR * 0.58, eyeY + eyeR * 0.58);
+          c.moveTo(ex + eyeR * 0.58, eyeY - eyeR * 0.58);
+          c.lineTo(ex - eyeR * 0.58, eyeY + eyeR * 0.58);
+          c.stroke();
+        } else if (isFurious) {
+          drawAllRedEyes(c, ex, eyeY, eyeR * 1.05);
+        } else {
+          const eyeGrad = c.createRadialGradient(ex - eyeR * 0.25, eyeY - eyeR * 0.25, eyeR * 0.1, ex, eyeY, eyeR);
+          eyeGrad.addColorStop(0, '#ffffff');
+          eyeGrad.addColorStop(0.82, '#f1f5f9');
+          eyeGrad.addColorStop(1, '#cbd5e1');
+          c.fillStyle = eyeGrad;
+          c.strokeStyle = colOutline;
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          c.strokeStyle = 'rgba(220, 38, 38, 0.72)';
+          c.lineWidth = 1.25;
+          c.lineCap = 'round';
+          c.beginPath();
+          c.moveTo(ex - eyeR * 0.85, eyeY - eyeR * 0.15);
+          c.lineTo(ex - eyeR * 0.52, eyeY - eyeR * 0.05);
+          c.lineTo(ex - eyeR * 0.38, eyeY - eyeR * 0.22);
+          c.moveTo(ex + eyeR * 0.85, eyeY + eyeR * 0.1);
+          c.lineTo(ex + eyeR * 0.50, eyeY + eyeR * 0.04);
+          c.lineTo(ex + eyeR * 0.36, eyeY + eyeR * 0.24);
+          c.moveTo(ex - eyeR * 0.15, eyeY + eyeR * 0.85);
+          c.lineTo(ex - eyeR * 0.06, eyeY + eyeR * 0.52);
+          c.stroke();
+
+          const px = ex + gazeDir * (eyeR * 0.18);
+          const py = eyeY + eyeR * 0.06;
+          c.fillStyle = '#dc2626';
+          c.strokeStyle = '#7f1d1d';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.arc(px, py, eyeR * 0.44, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          c.fillStyle = '#090d16';
+          c.beginPath();
+          c.arc(px, py, eyeR * 0.22, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = '#ffffff';
+          c.beginPath();
+          c.arc(px - eyeR * 0.14, py - eyeR * 0.14, eyeR * 0.12, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        if (!isDeadMelting) {
+          c.save();
+          const browGrad = c.createLinearGradient(ex, eyeY - eyeR * 1.4, ex, eyeY - eyeR * 0.3);
+          browGrad.addColorStop(0, colHighlight);
+          browGrad.addColorStop(1, colShadow);
+          c.fillStyle = browGrad;
+          c.strokeStyle = colOutline;
+          c.lineWidth = 2.4;
+
+          c.beginPath();
+          if (isLeft) {
+            c.moveTo(ex - eyeR * 1.15, eyeY - eyeR * 0.35);
+            c.quadraticCurveTo(ex - eyeR * 0.95, eyeY - eyeR * 1.38, ex - eyeR * 0.12, eyeY - eyeR * 1.15);
+            c.quadraticCurveTo(ex + eyeR * 0.55, eyeY - eyeR * 0.95, ex + eyeR * 0.92, eyeY - eyeR * 0.28);
+            c.quadraticCurveTo(ex + eyeR * 0.18, eyeY - eyeR * 0.68, ex - eyeR * 1.15, eyeY - eyeR * 0.35);
+          } else {
+            c.moveTo(ex + eyeR * 1.15, eyeY - eyeR * 0.35);
+            c.quadraticCurveTo(ex + eyeR * 0.95, eyeY - eyeR * 1.38, ex + eyeR * 0.12, eyeY - eyeR * 1.15);
+            c.quadraticCurveTo(ex - eyeR * 0.55, eyeY - eyeR * 0.95, ex - eyeR * 0.92, eyeY - eyeR * 0.28);
+            c.quadraticCurveTo(ex - eyeR * 0.18, eyeY - eyeR * 0.68, ex + eyeR * 1.15, eyeY - eyeR * 0.35);
+          }
+          c.closePath();
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+      }
+
+      c.strokeStyle = colShadow;
+      c.lineWidth = 2.2;
       c.lineCap = 'round';
       c.beginPath();
-      c.arc(-r * 0.38, -r * 0.08, r * 0.38, Math.PI * 0.85, Math.PI * 1.35);
+      c.moveTo(-4, eyeY - eyeR * 0.45);
+      c.lineTo(-2, eyeY + eyeR * 0.25);
+      c.moveTo(4, eyeY - eyeR * 0.45);
+      c.lineTo(2, eyeY + eyeR * 0.25);
+      c.moveTo(-r * 0.22, eyeY + eyeR * 0.92);
+      c.quadraticCurveTo(0, eyeY + eyeR * 0.72, r * 0.22, eyeY + eyeR * 0.92);
       c.stroke();
 
-      const eyeScale = 1.42;
-      const leftEyeX = -6 * eyeScale;
-      const leftEyeY = -2.5 * eyeScale;
-      const rightEyeX = 6 * eyeScale;
-      const rightEyeY = -2.0 * eyeScale;
-      const eyeR = 5.6 * eyeScale;
+      const mouthTopY = r * 0.06;
+      const mouthH = r * (0.44 + (bounceWave > 0 ? 0.03 : 0));
+      const mouthW = r * 0.56;
 
-      if (isDeadMelting) {
-        c.strokeStyle = '#ff001e';
-        c.lineWidth = 4.2;
-        c.lineCap = 'round';
-        for (const [ex, ey] of [[leftEyeX, leftEyeY], [rightEyeX, rightEyeY]]) {
-          c.beginPath();
-          c.moveTo(ex - eyeR * 0.75, ey - eyeR * 0.75);
-          c.lineTo(ex + eyeR * 0.75, ey + eyeR * 0.75);
-          c.moveTo(ex + eyeR * 0.75, ey - eyeR * 0.75);
-          c.lineTo(ex - eyeR * 0.75, ey + eyeR * 0.75);
-          c.stroke();
-        }
-      } else if (isFurious) {
-        drawAllRedEyes(c, leftEyeX, leftEyeY, eyeR * 1.05);
-        drawAllRedEyes(c, rightEyeX, rightEyeY, eyeR * 1.05);
-      } else {
-        c.fillStyle = '#fef08a';
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 2;
-        c.beginPath();
-        c.arc(leftEyeX, leftEyeY, eyeR, 0, Math.PI * 2);
-        c.arc(rightEyeX, rightEyeY, eyeR * 0.92, 0, Math.PI * 2);
-        c.fill();
-        c.stroke();
-
-        const gazeDir = v.dir || 1;
-        c.fillStyle = '#090d16';
-        c.beginPath();
-        c.arc(leftEyeX + gazeDir * 2.5, leftEyeY, 2.6, 0, Math.PI * 2);
-        c.arc(rightEyeX + gazeDir * 2.5, rightEyeY, 2.4, 0, Math.PI * 2);
-        c.fill();
-      }
-
-      if (!isDeadMelting) {
-        c.strokeStyle = '#090d16';
-        c.lineWidth = 4;
-        c.beginPath();
-        c.moveTo(leftEyeX - 8, leftEyeY - 12);
-        c.lineTo(leftEyeX + 6, leftEyeY - 5);
-        c.moveTo(rightEyeX + 8, rightEyeY - 12);
-        c.lineTo(rightEyeX - 6, rightEyeY - 5);
-        c.stroke();
-      }
-
-      c.fillStyle = '#1f0712';
+      c.fillStyle = colMid;
+      c.strokeStyle = colOutline;
+      c.lineWidth = 2.6;
       c.beginPath();
-      c.ellipse(0, 7.5 * eyeScale, 9 * eyeScale, 6.2 * eyeScale, 0, 0, Math.PI * 2);
+      c.moveTo(-mouthW * 1.12, mouthTopY + mouthH * 0.58);
+      c.quadraticCurveTo(-mouthW * 1.05, mouthTopY - mouthH * 0.22, 0, mouthTopY - mouthH * 0.14);
+      c.quadraticCurveTo(mouthW * 1.05, mouthTopY - mouthH * 0.22, mouthW * 1.12, mouthTopY + mouthH * 0.58);
+      c.quadraticCurveTo(mouthW * 1.08, mouthTopY + mouthH * 1.18, 0, mouthTopY + mouthH * 1.10);
+      c.quadraticCurveTo(-mouthW * 1.08, mouthTopY + mouthH * 1.18, -mouthW * 1.12, mouthTopY + mouthH * 0.58);
+      c.closePath();
       c.fill();
+      c.stroke();
 
-      c.fillStyle = '#f8fafc';
-      for (let tx = -5.5; tx <= 3.5; tx += 4.2) {
-        c.beginPath();
-        c.moveTo(tx * eyeScale, 3.6 * eyeScale);
-        c.lineTo((tx + 2.0) * eyeScale, 7.8 * eyeScale);
-        c.lineTo((tx + 4.0) * eyeScale, 3.6 * eyeScale);
-        c.closePath();
-        c.fill();
-      }
+      c.fillStyle = '#24090c';
+      c.beginPath();
+      c.moveTo(-mouthW * 0.92, mouthTopY + mouthH * 0.55);
+      c.quadraticCurveTo(-mouthW * 0.85, mouthTopY - mouthH * 0.05, 0, mouthTopY + mouthH * 0.02);
+      c.quadraticCurveTo(mouthW * 0.85, mouthTopY - mouthH * 0.05, mouthW * 0.92, mouthTopY + mouthH * 0.55);
+      c.quadraticCurveTo(mouthW * 0.86, mouthTopY + mouthH * 0.98, 0, mouthTopY + mouthH * 0.92);
+      c.quadraticCurveTo(-mouthW * 0.86, mouthTopY + mouthH * 0.98, -mouthW * 0.92, mouthTopY + mouthH * 0.55);
+      c.closePath();
+      c.fill();
 
       if (isDeadMelting) {
         c.fillStyle = '#fb7185';
         c.strokeStyle = '#881337';
         c.lineWidth = 2.2;
         c.beginPath();
-        c.roundRect(-5.5, 6.5 * eyeScale, 11, 18 + m * 8, [3, 3, 7, 7]);
+        c.roundRect(-9, mouthTopY + mouthH * 0.55, 18, 22 + m * 10, [4, 4, 9, 9]);
         c.fill();
         c.stroke();
-
-        c.strokeStyle = '#be123c';
-        c.lineWidth = 1.6;
-        c.beginPath();
-        c.moveTo(0, 7.5 * eyeScale);
-        c.lineTo(0, 17 * eyeScale);
-        c.stroke();
       } else {
+        c.fillStyle = '#7f2d32';
+        c.beginPath();
+        c.ellipse(0, mouthTopY + mouthH * 0.72, mouthW * 0.45, mouthH * 0.22, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      c.fillStyle = '#d97b84';
+      c.beginPath();
+      c.ellipse(0, mouthTopY + mouthH * 0.14, mouthW * 0.78, mouthH * 0.15, 0, 0, Math.PI);
+      c.fill();
+      c.beginPath();
+      c.ellipse(0, mouthTopY + mouthH * 0.86, mouthW * 0.80, mouthH * 0.16, 0, Math.PI, Math.PI * 2);
+      c.fill();
+
+      const upperTeeth = [
+        { x: -mouthW * 0.62, w: 6.5, h: 12 },
+        { x: -mouthW * 0.36, w: 5.5, h: 9.5 },
+        { x: -mouthW * 0.12, w: 5.0, h: 8.5 },
+        { x:  mouthW * 0.12, w: 5.0, h: 8.5 },
+        { x:  mouthW * 0.36, w: 5.5, h: 9.5 },
+        { x:  mouthW * 0.62, w: 6.5, h: 12 }
+      ];
+      for (const t of upperTeeth) {
+        const ty = mouthTopY + mouthH * 0.14;
+        c.fillStyle = '#fef3c7';
+        c.strokeStyle = '#451a03';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(t.x - t.w * 0.5, ty);
+        c.lineTo(t.x, ty + t.h);
+        c.lineTo(t.x + t.w * 0.5, ty);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+
+      const lowerTeeth = [
+        { x: -mouthW * 0.58, w: 6.5, h: 12.5 },
+        { x: -mouthW * 0.30, w: 5.0, h: 8.5 },
+        { x:  0,             w: 5.2, h: 9.0 },
+        { x:  mouthW * 0.30, w: 5.0, h: 8.5 },
+        { x:  mouthW * 0.58, w: 6.5, h: 12.5 }
+      ];
+      for (const t of lowerTeeth) {
+        const by = mouthTopY + mouthH * 0.86;
+        c.fillStyle = '#fef3c7';
+        c.strokeStyle = '#451a03';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(t.x - t.w * 0.5, by);
+        c.lineTo(t.x, by - t.h);
+        c.lineTo(t.x + t.w * 0.5, by);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+
+      const droolStretch = isDeadMelting ? m * 10 : Math.sin(time * 5.5) * 2.5;
+      const droolX = -mouthW * 0.54;
+      const droolTopY = mouthTopY + mouthH * 0.84;
+      const droolLen = r * 0.42 + droolStretch;
+
+      const droolGrad = c.createLinearGradient(droolX, droolTopY, droolX, droolTopY + droolLen);
+      droolGrad.addColorStop(0, 'rgba(219, 234, 254, 0.85)');
+      droolGrad.addColorStop(0.55, 'rgba(147, 197, 253, 0.78)');
+      droolGrad.addColorStop(1, 'rgba(96, 165, 250, 0.88)');
+
+      c.fillStyle = droolGrad;
+      c.strokeStyle = 'rgba(30, 58, 138, 0.55)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(droolX - 4.5, droolTopY);
+      c.quadraticCurveTo(droolX - 5.5, droolTopY + droolLen * 0.55, droolX - 8.5, droolTopY + droolLen * 0.82);
+      c.arc(droolX - 1.5, droolTopY + droolLen * 0.82, 7.2, Math.PI, 0, true);
+      c.quadraticCurveTo(droolX + 4.5, droolTopY + droolLen * 0.52, droolX + 4.5, droolTopY);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      c.beginPath();
+      c.ellipse(droolX - 3.2, droolTopY + droolLen * 0.78, 2.2, 4.2, -0.2, 0, Math.PI * 2);
+      c.fill();
+
+      if (!isDeadMelting) {
         const topLabelY = -r * 1.38 - 14;
         const barW = 96;
         const barH = 8;
@@ -2110,7 +3150,6 @@
       }
 
       if (isFurax) {
-        // Sourcils froncés pas contents / furax après le premier coup
         c.strokeStyle = '#1c0e06';
         c.lineWidth = 2.8;
         c.beginPath();
@@ -2205,20 +3244,33 @@
       c.translate(fork.x, fork.y);
       c.rotate(fork.angle);
 
-      c.strokeStyle = '#fbbf24';
-      c.lineWidth = 2.6;
-      c.beginPath();
-      c.moveTo(-10, 0);
-      c.lineTo(5, 0);
-      c.moveTo(5, -4);
-      c.lineTo(5, 4);
-      c.moveTo(5, -4);
-      c.lineTo(12, -4);
-      c.moveTo(5, 0);
-      c.lineTo(13, 0);
-      c.moveTo(5, 4);
-      c.lineTo(12, 4);
-      c.stroke();
+      if (fork.oneShot) {
+        c.strokeStyle = '#ef4444';
+        c.lineWidth = 3.2;
+        c.beginPath();
+        c.moveTo(-11, 0);
+        c.lineTo(6, 0);
+        c.moveTo(6, -5);
+        c.lineTo(15, 0);
+        c.lineTo(6, 5);
+        c.closePath();
+        c.stroke();
+      } else {
+        c.strokeStyle = '#fbbf24';
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.moveTo(-10, 0);
+        c.lineTo(5, 0);
+        c.moveTo(5, -4);
+        c.lineTo(5, 4);
+        c.moveTo(5, -4);
+        c.lineTo(12, -4);
+        c.moveTo(5, 0);
+        c.lineTo(13, 0);
+        c.moveTo(5, 4);
+        c.lineTo(12, 4);
+        c.stroke();
+      }
 
       c.restore();
     }
@@ -2246,7 +3298,6 @@
       }
     }
 
-    // Une seule cuvette de toilettes en haut par niveau pour faire sortir les ennemis
     const LEVELS = [
       {
         stageCode: 'RACLETTE',
@@ -2290,7 +3341,8 @@
           { kind: 'CHARGER', x: 540, y: 229, speed: 116, bodyColor: '#78350f', spikeColor: '#451a03' },
           { kind: 'THROWER', x: 540, y: 229, speed: 108, bodyColor: '#92400e', spikeColor: '#451a03' },
           { kind: 'CHARGER', x: 540, y: 229, speed: 114, bodyColor: '#713f12', spikeColor: '#3f2008' },
-          { kind: 'THROWER', x: 540, y: 229, speed: 108, bodyColor: '#854d0e', spikeColor: '#422006' }
+          { kind: 'THROWER', x: 540, y: 229, speed: 108, bodyColor: '#854d0e', spikeColor: '#422006' },
+          { kind: 'CHARGER', x: 540, y: 229, speed: 115, bodyColor: '#78350f', spikeColor: '#451a03' }
         ]
       },
       {
@@ -2337,7 +3389,8 @@
           { kind: 'CHARGER', x: 545, y: 226, speed: 120, bodyColor: '#78350f', spikeColor: '#451a03' },
           { kind: 'THROWER', x: 545, y: 226, speed: 112, bodyColor: '#92400e', spikeColor: '#451a03' },
           { kind: 'CHARGER', x: 545, y: 226, speed: 120, bodyColor: '#713f12', spikeColor: '#3f2008' },
-          { kind: 'THROWER', x: 545, y: 226, speed: 112, bodyColor: '#854d0e', spikeColor: '#422006' }
+          { kind: 'THROWER', x: 545, y: 226, speed: 112, bodyColor: '#854d0e', spikeColor: '#422006' },
+          { kind: 'CHARGER', x: 545, y: 226, speed: 118, bodyColor: '#78350f', spikeColor: '#451a03' }
         ]
       },
       {
@@ -2369,10 +3422,147 @@
         ],
         ingredients: [],
         cacabots: [
-          { kind: 'BOSS', x: 480, y: 193, speed: 115, bodyColor: '#5c280a', spikeColor: '#2d1204', hp: 50, radius: 72 }
+          { kind: 'BOSS', x: 480, y: 193, speed: 115, bodyColor: '#5e3720', spikeColor: '#331b0e', hp: 50, radius: 72 }
         ]
       }
     ];
+
+    function drawLevelMiniature(miniCanvas, levelIdx) {
+      const mctx = miniCanvas.getContext('2d');
+      const mw = miniCanvas.width;
+      const mh = miniCanvas.height;
+      const bp = LEVELS[levelIdx];
+      if (!bp) return;
+
+      mctx.clearRect(0, 0, mw, mh);
+
+      const bg = mctx.createLinearGradient(0, 0, 0, mh);
+      bg.addColorStop(0, '#0f172a');
+      bg.addColorStop(1, '#070b14');
+      mctx.fillStyle = bg;
+      mctx.fillRect(0, 0, mw, mh);
+
+      const sx = mw / W;
+      const sy = mh / H;
+
+      mctx.save();
+      mctx.scale(sx, sy);
+
+      for (const l of bp.ladders) {
+        const topX = l.topX !== undefined ? l.topX : l.x;
+        const bottomX = l.bottomX !== undefined ? l.bottomX : l.x;
+        mctx.strokeStyle = '#fbbf24';
+        mctx.lineWidth = 4;
+        mctx.beginPath();
+        mctx.moveTo(topX - 11, l.top);
+        mctx.lineTo(bottomX - 11, l.bottom);
+        mctx.moveTo(topX + 11, l.top);
+        mctx.lineTo(bottomX + 11, l.bottom);
+        mctx.stroke();
+
+        mctx.strokeStyle = '#f59e0b';
+        mctx.lineWidth = 2.5;
+        const steps = Math.max(2, Math.floor((l.bottom - l.top) / 18));
+        for (let i = 1; i < steps; i++) {
+          const t = i / steps;
+          const ry = l.top + (l.bottom - l.top) * t;
+          const rx = topX + (bottomX - topX) * t;
+          mctx.beginPath();
+          mctx.moveTo(rx - 11, ry);
+          mctx.lineTo(rx + 11, ry);
+          mctx.stroke();
+        }
+      }
+
+      for (const plat of bp.platforms) {
+        mctx.fillStyle = bp.stageCode === 'ROUGAIL_SAUCISSE' ? '#9a3412' : '#b91c1c';
+        mctx.strokeStyle = bp.stageCode === 'ROUGAIL_SAUCISSE' ? '#fdba74' : '#fca5a5';
+        mctx.lineWidth = 2;
+        mctx.beginPath();
+        mctx.roundRect(plat.x, plat.y, plat.w, 12, 4);
+        mctx.fill();
+        mctx.stroke();
+      }
+
+      if (!bp.hasBoss) {
+        for (const bowl of bp.toilets) {
+          drawToiletBowl(mctx, bowl.x, bowl.y, 0, 0, 0);
+        }
+        drawDishGoal(mctx, bp.machine.x, bp.machine.y, false, 0, bp.machineMode);
+        for (const ing of bp.ingredients) {
+          drawIngredient(mctx, ing.type, ing.x, ing.y, 0, false);
+        }
+      } else {
+        const bossSpec = bp.cacabots[0];
+        drawFilthyBoss(mctx, {
+          x: bossSpec.x,
+          y: bossSpec.y,
+          radius: bossSpec.radius,
+          hp: bossSpec.hp,
+          maxHp: bossSpec.hp,
+          phase: 0,
+          dir: 1
+        }, 0, 0);
+      }
+
+      drawHeroCharacter(mctx, bp.playerStart.x, bp.playerStart.y, {
+        facingDir: 1,
+        grounded: true,
+        scale: 1.15
+      });
+
+      mctx.restore();
+    }
+
+    function buildLevelSelectionCards() {
+      levelsGridEl.innerHTML = '';
+      LEVELS.forEach((bp, idx) => {
+        const card = document.createElement('div');
+        card.className = 'level-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const badge = document.createElement('div');
+        badge.className = 'level-card-badge';
+        badge.textContent = bp.introKicker;
+
+        const miniCanvas = document.createElement('canvas');
+        miniCanvas.className = 'level-preview-canvas';
+        miniCanvas.width = 480;
+        miniCanvas.height = 340;
+        drawLevelMiniature(miniCanvas, idx);
+
+        const title = document.createElement('div');
+        title.className = 'level-card-name';
+        title.textContent = bp.name;
+
+        const sub = document.createElement('div');
+        sub.className = 'level-card-sub';
+        sub.textContent = bp.hasBoss
+          ? 'Affrontez le Gros Caca Boss'
+          : `${bp.ingredients.length} ingrédients • ${bp.dishName}`;
+
+        card.appendChild(badge);
+        card.appendChild(miniCanvas);
+        card.appendChild(title);
+        card.appendChild(sub);
+
+        const selectStage = () => {
+          audio.unlockOnGesture();
+          startGameAtLevel(idx);
+        };
+
+        card.addEventListener('click', selectStage);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectStage();
+          }
+        });
+
+        levelsGridEl.appendChild(card);
+      });
+    }
 
     const MAX_ACTIVE_CACAS_NON_BOSS = 6;
     const BOSS_HOME_Y = 265;
@@ -2399,6 +3589,21 @@
       activeIngredient: null,
       carriedIngredient: null,
       ingredientSpawnTimer: INGREDIENT_INITIAL_DELAY,
+      activeCollectorGroup: 0,
+      bonusPickup: null,
+      bonusSpawnTimer: BONUS_FIRST_SPAWN_DELAY,
+      bonusEffectTimer: 0,
+      activeBonusType: null,
+      knifePickup: null,
+      knifeSpawnTimer: BONUS_FIRST_SPAWN_DELAY,
+      knifeEffectTimer: 0,
+      cassouletPickup: null,
+      cassouletSpawnTimer: BONUS_FIRST_SPAWN_DELAY,
+      cassouletEffectTimer: 0,
+      fartCloudTimer: 0,
+      chainPickup: null,
+      chainSpawnTimer: BONUS_FIRST_SPAWN_DELAY,
+      suckedCacas: [],
       cacabots: [],
       poopProjectiles: [],
       forks: [],
@@ -2448,7 +3653,7 @@
       return null;
     }
 
-    function hasPlatformDirectlyBelow(x, footY, maxDrop = 165) {
+    function hasPlatformDirectlyBelow(x, footY, maxDrop = 175) {
       for (const plat of game.platforms) {
         if (plat.y > footY + 12 && plat.y - footY <= maxDrop) {
           if (x >= plat.x + 10 && x <= plat.x + plat.w - 10) {
@@ -2522,8 +3727,8 @@
         minX: plat ? plat.x + radius + 8 : (spec.minX || 80),
         maxX: plat ? plat.x + plat.w - radius - 8 : (spec.maxX || 880),
         speed: spec.speed,
-        bodyColor: spec.bodyColor || (isBoss ? '#5c280a' : '#78350f'),
-        spikeColor: spec.spikeColor || (isBoss ? '#2d1204' : '#451a03'),
+        bodyColor: spec.bodyColor || (isBoss ? '#5e3720' : '#78350f'),
+        spikeColor: spec.spikeColor || (isBoss ? '#331b0e' : '#451a03'),
         radius,
         maxHp,
         hp: maxHp,
@@ -2541,7 +3746,6 @@
         furaxAfterHit: false,
         stuckCheckX: startX,
         stuckCheckY: startY,
-        stuckTimer: 0,
         climbDir: -1,
         poopCooldown: isBoss ? 1.5 : (1.5 + Math.random() * 1.5),
         bossPlatformStayTimer: 3.4,
@@ -2558,11 +3762,134 @@
         rageBurstRemaining: 0,
         rageBurstTimer: 0,
         lastRageThresholdIndex: 0,
+        roleGroup: typeof spec.roleGroup === 'number' ? spec.roleGroup : (index % 2),
+        isCollectorRole: false,
         carriedIngredient: null,
         carryTimer: 0,
-        carryCooldown: 1.5,
+        carryCooldown: 0,
+        edgeStagnationTimer: 0,
+        lastEdgeCheckX: startX,
         touchHitCooldown: 0
       };
+    }
+
+    function assignInitialEnemyGroups() {
+      const nonBoss = game.cacabots.filter(v => v.kind !== 'BOSS');
+      if (nonBoss.length === 0) return;
+
+      const shuffled = [...nonBoss];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      const half = Math.min(3, Math.ceil(shuffled.length / 2));
+      shuffled.forEach((enemy, idx) => {
+        enemy.roleGroup = idx < half ? 0 : 1;
+      });
+      game.activeCollectorGroup = 0;
+      syncEnemyRoleFlags();
+    }
+
+    function ensureEnemyGroupBalance() {
+      const nonBoss = game.cacabots.filter(v => v.kind !== 'BOSS');
+      if (nonBoss.length === 0) return;
+
+      const g0 = nonBoss.filter(v => v.roleGroup === 0);
+      const g1 = nonBoss.filter(v => v.roleGroup === 1);
+
+      if (g0.length < 3 && g1.length > 3) {
+        const needed = Math.min(3 - g0.length, g1.length - 3);
+        for (let i = 0; i < needed; i++) {
+          g1[i].roleGroup = 0;
+        }
+      } else if (g1.length < 3 && g0.length > 3) {
+        const needed = Math.min(3 - g1.length, g0.length - 3);
+        for (let i = 0; i < needed; i++) {
+          g0[i].roleGroup = 1;
+        }
+      }
+
+      syncEnemyRoleFlags();
+    }
+
+    function syncEnemyRoleFlags() {
+      const hasAvailableIngredient = Boolean(
+        game.activeIngredient &&
+        !game.activeIngredient.collected &&
+        !game.carriedIngredient
+      );
+      const nonBoss = game.cacabots.filter(v => v.kind !== 'BOSS');
+
+      for (const v of nonBoss) {
+        v.isCollectorRole = hasAvailableIngredient && (v.roleGroup === game.activeCollectorGroup);
+      }
+
+      if (hasAvailableIngredient) {
+        const targetCount = Math.min(3, nonBoss.length);
+        const collectors = nonBoss.filter(v => v.isCollectorRole);
+        if (collectors.length < targetCount) {
+          const candidates = nonBoss.filter(v => !v.isCollectorRole);
+          for (let i = 0; i < candidates.length && collectors.length < targetCount; i++) {
+            candidates[i].roleGroup = game.activeCollectorGroup;
+            candidates[i].isCollectorRole = true;
+            collectors.push(candidates[i]);
+          }
+        }
+      }
+    }
+
+    function swapCollectorAndAttackerGroups() {
+      game.activeCollectorGroup = game.activeCollectorGroup === 0 ? 1 : 0;
+      ensureEnemyGroupBalance();
+      for (const v of game.cacabots) {
+        if (v.kind === 'BOSS') continue;
+        v.aiTimer = 0.05;
+        v.targetLadder = null;
+        if (!v.isCollectorRole) {
+          v.isAggressiveMode = true;
+          v.modeTimer = 3.0;
+        }
+      }
+    }
+
+    function dropIngredientFromCarrier(carrier, shouldSwapRoles = true) {
+      if (!carrier || !carrier.carriedIngredient) return;
+      const ing = carrier.carriedIngredient;
+      const dropX = Math.max(85, Math.min(W - 85, carrier.x));
+      const supportPlat = getSupportingPlatform(dropX, carrier.y + carrier.radius, 28)
+        || game.platforms.find(pl => dropX >= pl.x && dropX <= pl.x + pl.w && pl.y >= carrier.y - 10)
+        || game.platforms[0];
+      const dropY = supportPlat ? supportPlat.y - 24 : carrier.y;
+
+      game.activeIngredient = {
+        type: ing.type,
+        index: ing.index,
+        x: dropX,
+        y: dropY,
+        collected: false
+      };
+
+      carrier.carriedIngredient = null;
+      carrier.carryTimer = 0;
+      carrier.carryCooldown = 1.2;
+      game.carriedIngredient = null;
+
+      spawnParticles(dropX, dropY, '#fde047', 12);
+      game.floatingTexts.push({
+        x: dropX,
+        y: dropY - 26,
+        text: 'INGRÉDIENT DÉPOSÉ !',
+        color: '#fde047',
+        life: 0.9,
+        maxLife: 0.9
+      });
+
+      if (shouldSwapRoles) {
+        swapCollectorAndAttackerGroups();
+      } else {
+        syncEnemyRoleFlags();
+      }
     }
 
     function queueToiletRespawn(spec) {
@@ -2584,7 +3911,8 @@
           speed: spec.speed || (108 + game.levelIndex * 5),
           bodyColor: spec.bodyColor || '#854d0e',
           spikeColor: spec.spikeColor || '#422006',
-          hp: bp.enemyHp || 2
+          hp: bp.enemyHp || 2,
+          roleGroup: typeof spec.roleGroup === 'number' ? spec.roleGroup : undefined
         }
       });
     }
@@ -2614,6 +3942,7 @@
       newCaca.vy = -215;
       newCaca.aiState = 'DROPPING';
       game.cacabots.push(newCaca);
+      ensureEnemyGroupBalance();
 
       audio.playSpawn();
       spawnParticles(bowl.x, bowl.y - 20, '#92400e', 12);
@@ -2637,7 +3966,7 @@
       game.ingredients.forEach((item, idx) => {
         const slot = document.createElement('div');
         const isCollected = idx < game.currentIngredientIndex;
-        const isActive = idx === game.currentIngredientIndex && game.activeIngredient !== null;
+        const isActive = idx === game.currentIngredientIndex && (game.activeIngredient !== null || game.carriedIngredient !== null);
         slot.className = 'basket-slot' + (isCollected ? ' collected' : '');
         if (isActive) {
           slot.style.borderColor = '#38bdf8';
@@ -2664,10 +3993,23 @@
       const p = game.player;
       const bp = LEVELS[game.levelIndex];
       const badges = [];
+
+      if (game.knifeEffectTimer > 0) {
+        badges.push(`<div class="knife-badge">🔪 COUTEAU ONE-SHOT ACTIF (${game.knifeEffectTimer.toFixed(1)}s)</div>`);
+      } else if (game.knifePickup) {
+        badges.push(`<div class="knife-badge" style="background:rgba(120, 53, 15, 0.78); border-color:#fbbf24;">🔪 Couteau disponible ! (${game.knifePickup.timer.toFixed(1)}s)</div>`);
+      }
+
+      if (game.cassouletEffectTimer > 0) {
+        badges.push(`<div class="nausea-badge" style="background:rgba(63, 98, 18, 0.78); border-color:#bef264; color:#ecfccb;">🍲 CASSOULET TURBO PROUT (${game.cassouletEffectTimer.toFixed(1)}s)</div>`);
+      } else if (game.cassouletPickup) {
+        badges.push(`<div class="nausea-badge" style="background:rgba(54, 83, 20, 0.78); border-color:#a3e635; color:#ecfccb;">🍲 Assiette de Cassoulet ! (${game.cassouletPickup.timer.toFixed(1)}s)</div>`);
+      }
+
       if (p.nauseaTimer > 0) {
         badges.push(`<div class="nausea-badge">🤢 Visage vert pâle &amp; nausée — ralenti (${p.nauseaTimer.toFixed(1)}s)</div>`);
       }
-      if (!bp.isBossOnlyStage && game.status === 'PLAYING' && game.currentIngredientIndex < game.ingredients.length && !game.activeIngredient) {
+      if (!bp.isBossOnlyStage && game.status === 'PLAYING' && game.currentIngredientIndex < game.ingredients.length && !game.activeIngredient && !game.carriedIngredient) {
         badges.push(`<div class="nausea-badge" style="background:rgba(30, 58, 138, 0.62); border-color:#7dd3fc; color:#e0f2fe;">🍽️ Prochain ingrédient dans ${Math.max(0, game.ingredientSpawnTimer).toFixed(1)}s</div>`);
       }
       if (bp.hasBoss && game.cacabots.some(v => v.kind === 'BOSS')) {
@@ -2698,12 +4040,33 @@
       renderStatusBadges();
     }
 
+    function openMainMenu() {
+      victoryNextBtn.classList.add('hidden');
+      game.status = 'START';
+      levelSelectOverlay.classList.add('hidden');
+      stageIntroOverlay.classList.add('hidden');
+      endOverlay.classList.add('hidden');
+      startOverlay.classList.remove('hidden');
+      audio.startMenuMusic();
+    }
+
+    function openLevelSelection() {
+      game.status = 'LEVEL_SELECT';
+      startOverlay.classList.add('hidden');
+      stageIntroOverlay.classList.add('hidden');
+      endOverlay.classList.add('hidden');
+      buildLevelSelectionCards();
+      levelSelectOverlay.classList.remove('hidden');
+      audio.startMenuMusic();
+    }
+
     function openStageIntro(stageIdx) {
       game.pendingStageIndex = stageIdx;
       game.introTimer = INTRO_COUNTDOWN_DURATION;
       game.status = 'STAGE_INTRO';
       audio.stopMusic();
       startOverlay.classList.add('hidden');
+      levelSelectOverlay.classList.add('hidden');
       endOverlay.classList.add('hidden');
 
       const bp = LEVELS[stageIdx];
@@ -2743,6 +4106,25 @@
       game.activeIngredient = null;
       game.carriedIngredient = null;
       game.ingredientSpawnTimer = bp.ingredients.length > 0 ? INGREDIENT_INITIAL_DELAY : 0;
+      game.activeCollectorGroup = 0;
+
+      game.bonusPickup = null;
+      game.bonusEffectTimer = 0;
+      game.activeBonusType = null;
+      game.bonusSpawnTimer = BONUS_FIRST_SPAWN_DELAY;
+
+      game.knifePickup = null;
+      game.knifeEffectTimer = 0;
+      game.knifeSpawnTimer = BONUS_FIRST_SPAWN_DELAY;
+
+      game.cassouletPickup = null;
+      game.cassouletEffectTimer = 0;
+      game.cassouletSpawnTimer = BONUS_FIRST_SPAWN_DELAY;
+      game.fartCloudTimer = 0;
+
+      game.chainPickup = null;
+      game.chainSpawnTimer = BONUS_FIRST_SPAWN_DELAY;
+      game.suckedCacas = [];
 
       if (!bp.hasBoss && game.toilets && game.toilets.length > 0) {
         const topBowl = game.toilets[0];
@@ -2764,6 +4146,8 @@
       } else {
         game.cacabots = bp.cacabots.map((v, i) => createCacaInstance(v, i));
       }
+
+      assignInitialEnemyGroups();
 
       game.poopProjectiles = [];
       game.forks = [];
@@ -2792,18 +4176,26 @@
       game.player.lickTimer = 0;
     }
 
-    function startNewGame() {
+    function startGameAtLevel(stageIdx = 0) {
       audio.init();
       victoryNextBtn.classList.add('hidden');
       game.score = 0;
       game.lives = MAX_LIVES;
       game.hp = MAX_HP_PER_LIFE;
-      loadLevel(0);
-      openStageIntro(0);
+      loadLevel(stageIdx);
+      openStageIntro(stageIdx);
     }
 
-    document.getElementById('start-btn').addEventListener('click', startNewGame);
-    document.getElementById('restart-btn').addEventListener('click', startNewGame);
+    document.getElementById('start-btn').addEventListener('click', () => startGameAtLevel(0));
+    document.getElementById('level-select-btn').addEventListener('click', () => {
+      audio.init();
+      openLevelSelection();
+    });
+    document.getElementById('back-to-menu-btn').addEventListener('click', () => {
+      audio.init();
+      openMainMenu();
+    });
+    document.getElementById('restart-btn').addEventListener('click', () => startGameAtLevel(0));
     victoryNextBtn.addEventListener('click', () => {
       audio.init();
       victoryNextBtn.classList.add('hidden');
@@ -2831,7 +4223,7 @@
       p.throwState = 'WINDUP';
       p.throwTimer = 0.14;
       p.throwDir = p.facingDir || 1;
-      p.forkCooldown = 0.34;
+      p.forkCooldown = game.knifeEffectTimer > 0 ? 0.24 : 0.34;
       audio.playForkWindup();
     }
 
@@ -2840,6 +4232,7 @@
       p.throwTimer = 0.12;
       audio.playForkThrow();
       const forkSpeed = 610;
+      const isOneShot = game.knifeEffectTimer > 0;
       game.forks.push({
         x: p.x + p.throwDir * 14,
         y: p.y - 22,
@@ -2847,7 +4240,8 @@
         vy: -35,
         angle: p.throwDir > 0 ? 0 : Math.PI,
         spinSpeed: p.throwDir * 18,
-        radius: 12,
+        radius: isOneShot ? 15 : 12,
+        oneShot: isOneShot,
         life: 1.35
       });
     }
@@ -2981,9 +4375,29 @@
 
       const nearLadderNow = findLadderAt(p.x, p.y, 24);
       if (p.grounded && (jumpPressed || (up && !nearLadderNow))) {
-        p.vy = jumpForce;
+        const hasCassoulet = game.cassouletEffectTimer > 0;
+        p.vy = hasCassoulet ? cassouletJumpForce : jumpForce;
         p.grounded = false;
-        audio.jump();
+        if (hasCassoulet) {
+          game.fartCloudTimer = 0.65;
+          audio.playFart();
+          const fDir = p.facingDir || 1;
+          for (let k = 0; k < 14; k++) {
+            game.particles.push({
+              x: p.x - fDir * (10 + Math.random() * 10),
+              y: p.y - 10 - Math.random() * 8,
+              vx: -fDir * (45 + Math.random() * 95) + (Math.random() - 0.5) * 45,
+              vy: 15 + Math.random() * 55,
+              size: 4.2 + Math.random() * 4.5,
+              color: k % 2 === 0 ? '#86efac' : '#a3e635',
+              life: 0.45 + Math.random() * 0.25,
+              maxLife: 0.7
+            });
+          }
+          addScore(0, p.x, p.y - 54, '💨 PROUT TURBO !', '#bef264');
+        } else {
+          audio.jump();
+        }
       }
 
       const prevY = p.y;
@@ -3050,6 +4464,78 @@
         updateHUD();
         addScore(0, p.x, p.y - 46, label, '#fb7185');
       }
+    }
+
+    function findBestLadderTowardTarget(v, tx, ty) {
+      const footY = v.y + v.radius;
+      const dy = ty - footY;
+      let best = null;
+      let bestScore = Infinity;
+
+      for (const l of game.ladders) {
+        const topX = l.topX !== undefined ? l.topX : l.x;
+        const bottomX = l.bottomX !== undefined ? l.bottomX : l.x;
+
+        if (Math.abs(footY - l.bottom) <= 28 && dy < -12) {
+          const entryX = getLadderXAtY(l, footY);
+          const distToEntry = Math.abs(entryX - v.x);
+          const verticalGain = Math.max(0, footY - l.top);
+          const targetLatDist = Math.abs(topX - tx);
+          const score = distToEntry + targetLatDist * 0.65 - verticalGain * 0.25;
+          if (score < bestScore) {
+            bestScore = score;
+            best = { ladder: l, climbDir: -1, entryX };
+          }
+        }
+
+        if (Math.abs(footY - l.top) <= 28 && dy > 12) {
+          const entryX = getLadderXAtY(l, footY);
+          const distToEntry = Math.abs(entryX - v.x);
+          const verticalDrop = Math.max(0, l.bottom - footY);
+          const targetLatDist = Math.abs(bottomX - tx);
+          const score = distToEntry + targetLatDist * 0.65 - verticalDrop * 0.25;
+          if (score < bestScore) {
+            bestScore = score;
+            best = { ladder: l, climbDir: 1, entryX };
+          }
+        }
+      }
+
+      return best;
+    }
+
+    function drawIngredientPursuitIndicator(c, v, time) {
+      if (!v || v.kind === 'BOSS') return;
+      if (v.carriedIngredient) {
+        const pulse = 1 + Math.sin(time * 18) * 0.1;
+        const iy = v.y - v.radius - 38;
+        c.save();
+        c.translate(v.x, iy);
+        c.scale(pulse, pulse);
+        c.font = '800 10px Bungee, sans-serif';
+        c.textAlign = 'center';
+        c.lineWidth = 3.2;
+        c.strokeStyle = '#090d16';
+        c.strokeText(`⏳ ${Math.max(0, v.carryTimer).toFixed(1)}s`, 0, 0);
+        c.fillStyle = '#fde047';
+        c.fillText(`⏳ ${Math.max(0, v.carryTimer).toFixed(1)}s`, 0, 0);
+        c.restore();
+        return;
+      }
+      if (!v.chasingIngredient) return;
+      const pulse = 1 + Math.sin(time * 16) * 0.14;
+      const iy = v.y - v.radius - 26;
+      c.save();
+      c.translate(v.x, iy);
+      c.scale(pulse, pulse);
+      c.font = '800 10px Bungee, sans-serif';
+      c.textAlign = 'center';
+      c.lineWidth = 3.2;
+      c.strokeStyle = '#090d16';
+      c.strokeText('🍽️ MIAM !', 0, 0);
+      c.fillStyle = '#a3e635';
+      c.fillText('🍽️ MIAM !', 0, 0);
+      c.restore();
     }
 
     function findNearbyCacaLadders(v) {
@@ -3122,6 +4608,299 @@
       });
     }
 
+    function spawnRandomBonusOnPlatform() {
+      const chosenType = BONUS_TYPES[Math.floor(Math.random() * BONUS_TYPES.length)];
+
+      if (chosenType === 'CHAIN') {
+        const maxPlatformY = Math.max(...game.platforms.map(pl => pl.y));
+        const candidates = game.platforms.filter(pl => pl.w >= 140 && pl.y < maxPlatformY - 10);
+        const chosenPlat = candidates[Math.floor(Math.random() * candidates.length)] || game.platforms[0];
+        const margin = 36;
+        const minX = chosenPlat.x + margin;
+        const maxX = Math.max(minX + 10, chosenPlat.x + chosenPlat.w - margin);
+        const spawnX = minX + Math.random() * (maxX - minX);
+        const spawnY = chosenPlat.y;
+
+        game.chainPickup = {
+          x: spawnX,
+          y: spawnY,
+          timer: BONUS_PICKUP_DURATION
+        };
+        game.bonusPickup = { type: 'CHAIN', x: spawnX, y: spawnY, timer: BONUS_PICKUP_DURATION };
+        audio.playSpawn();
+        spawnParticles(spawnX, spawnY + 16, '#7dd3fc', 14);
+        game.floatingTexts.push({
+          x: spawnX,
+          y: spawnY - 16,
+          text: '⛓️ BONUS CHAÎNE (5s) !',
+          color: '#7dd3fc',
+          life: 1.2,
+          maxLife: 1.2
+        });
+        return;
+      }
+
+      const candidates = game.platforms.filter(pl => pl.w >= 150);
+      const chosenPlat = candidates[Math.floor(Math.random() * candidates.length)] || game.platforms[0];
+      const margin = 36;
+      const minX = chosenPlat.x + margin;
+      const maxX = Math.max(minX + 10, chosenPlat.x + chosenPlat.w - margin);
+      const spawnX = minX + Math.random() * (maxX - minX);
+      const spawnY = chosenPlat.y - 24;
+
+      if (chosenType === 'KNIFE') {
+        game.knifePickup = {
+          x: spawnX,
+          y: spawnY,
+          timer: BONUS_PICKUP_DURATION
+        };
+        game.bonusPickup = { type: 'KNIFE', x: spawnX, y: spawnY, timer: BONUS_PICKUP_DURATION };
+        audio.playSpawn();
+        spawnParticles(spawnX, spawnY, '#fde047', 16);
+        game.floatingTexts.push({
+          x: spawnX,
+          y: spawnY - 34,
+          text: '🔪 BONUS COUTEAU (5s) !',
+          color: '#fde047',
+          life: 1.2,
+          maxLife: 1.2
+        });
+      } else {
+        game.cassouletPickup = {
+          x: spawnX,
+          y: spawnY,
+          timer: BONUS_PICKUP_DURATION
+        };
+        game.bonusPickup = { type: 'CASSOULET', x: spawnX, y: spawnY, timer: BONUS_PICKUP_DURATION };
+        audio.playSpawn();
+        spawnParticles(spawnX, spawnY, '#a3e635', 16);
+        game.floatingTexts.push({
+          x: spawnX,
+          y: spawnY - 34,
+          text: '🍲 BONUS CASSOULET (5s) !',
+          color: '#bef264',
+          life: 1.2,
+          maxLife: 1.2
+        });
+      }
+    }
+
+    function clearAllPickupIcons() {
+      game.knifePickup = null;
+      game.cassouletPickup = null;
+      game.chainPickup = null;
+      game.bonusPickup = null;
+    }
+
+    function clearAllBonusEffects() {
+      game.knifeEffectTimer = 0;
+      game.cassouletEffectTimer = 0;
+      game.bonusEffectTimer = 0;
+      game.activeBonusType = null;
+    }
+
+    function triggerFlushSuction() {
+      const targetBowl = game.toilets && game.toilets.length > 0
+        ? game.toilets[game.nextToiletIndex % game.toilets.length]
+        : { x: W * 0.5, y: 245, pulseFlash: 0 };
+      game.nextToiletIndex = (game.nextToiletIndex + 1) % Math.max(1, game.toilets.length || 1);
+
+      if (targetBowl) {
+        targetBowl.pulseFlash = 1.0;
+      }
+
+      game.poopProjectiles = [];
+      game.forks = [];
+      audio.playFlushSuck();
+      game.screenShake = Math.max(game.screenShake, 0.45);
+
+      const suckTargetX = targetBowl.x;
+      const suckTargetY = targetBowl.y - 22;
+
+      for (let i = game.cacabots.length - 1; i >= 0; i--) {
+        const v = game.cacabots[i];
+        if (v.carriedIngredient) {
+          dropIngredientFromCarrier(v, true);
+        }
+
+        spawnParticles(v.x, v.y, '#7dd3fc', 14);
+        game.suckedCacas.push({
+          x: v.x,
+          y: v.y,
+          targetX: suckTargetX,
+          targetY: suckTargetY,
+          radius: v.radius,
+          bodyColor: v.bodyColor,
+          spikeColor: v.spikeColor,
+          kind: v.kind,
+          speed: v.speed,
+          hp: v.maxHp,
+          roleGroup: v.roleGroup,
+          suckProgress: 0,
+          respawnTimer: FLUSH_RESPAWN_DELAY
+        });
+      }
+
+      game.cacabots = [];
+      addScore(150, game.player.x, game.player.y - 54, '🚽 CHASSE D\'EAU ! +150', '#7dd3fc');
+      updateHUD();
+    }
+
+    function updateUnifiedBonusSystem(dt) {
+      const p = game.player;
+      const heroCenterY = p.y - 22;
+
+      if (game.fartCloudTimer > 0) {
+        game.fartCloudTimer = Math.max(0, game.fartCloudTimer - dt);
+        if (Math.random() < dt * 22) {
+          const fDir = p.facingDir || 1;
+          game.particles.push({
+            x: p.x - fDir * (12 + Math.random() * 8),
+            y: p.y - 11 + (Math.random() - 0.5) * 8,
+            vx: -fDir * (35 + Math.random() * 65),
+            vy: 10 + Math.random() * 35,
+            size: 3.5 + Math.random() * 3.5,
+            color: Math.random() < 0.5 ? '#86efac' : '#4ade80',
+            life: 0.35 + Math.random() * 0.2,
+            maxLife: 0.55
+          });
+        }
+      }
+
+      if (game.bonusEffectTimer > 0) {
+        game.bonusEffectTimer = Math.max(0, game.bonusEffectTimer - dt);
+        if (game.activeBonusType === 'KNIFE') {
+          game.knifeEffectTimer = game.bonusEffectTimer;
+        } else if (game.activeBonusType === 'CASSOULET') {
+          game.cassouletEffectTimer = game.bonusEffectTimer;
+        }
+
+        if (game.bonusEffectTimer <= 0) {
+          clearAllBonusEffects();
+          game.bonusSpawnTimer = BONUS_RESPAWN_DELAY;
+          updateHUD();
+        } else {
+          renderStatusBadges();
+        }
+        return;
+      }
+
+      if (game.bonusPickup) {
+        game.bonusPickup.timer -= dt;
+        const bType = game.bonusPickup.type;
+        if (bType === 'KNIFE' && game.knifePickup) game.knifePickup.timer = game.bonusPickup.timer;
+        if (bType === 'CASSOULET' && game.cassouletPickup) game.cassouletPickup.timer = game.bonusPickup.timer;
+        if (bType === 'CHAIN' && game.chainPickup) game.chainPickup.timer = game.bonusPickup.timer;
+
+        let caught = false;
+        if (bType === 'CHAIN' && game.chainPickup) {
+          const handleX = game.chainPickup.x;
+          const handleY = game.chainPickup.y + 34;
+          const distPlayer = Math.min(
+            Math.hypot(p.x - handleX, heroCenterY - handleY),
+            Math.hypot(p.x - handleX, heroCenterY - (game.chainPickup.y + 14))
+          );
+          if (distPlayer < 38) caught = true;
+        } else {
+          const distPlayer = Math.hypot(p.x - game.bonusPickup.x, heroCenterY - game.bonusPickup.y);
+          if (distPlayer < 36) caught = true;
+        }
+
+        if (caught) {
+          const bx = game.bonusPickup.x;
+          const by = game.bonusPickup.y;
+          clearAllPickupIcons();
+          game.activeBonusType = bType;
+          game.bonusEffectTimer = BONUS_EFFECT_DURATION;
+          game.bonusSpawnTimer = 0;
+
+          if (bType === 'KNIFE') {
+            game.knifeEffectTimer = BONUS_EFFECT_DURATION;
+            audio.playKnifePickup();
+            spawnParticles(bx, by, '#fde047', 22);
+            spawnParticles(bx, by, '#ef4444', 14);
+            addScore(200, p.x, p.y - 54, '🔪 ONE-SHOT 15s ! +200', '#fde047');
+          } else if (bType === 'CASSOULET') {
+            game.cassouletEffectTimer = BONUS_EFFECT_DURATION;
+            audio.playKnifePickup();
+            spawnParticles(bx, by, '#a3e635', 20);
+            spawnParticles(bx, by, '#fbbf24', 12);
+            addScore(200, p.x, p.y - 54, '🍲 CASSOULET 15s ! +200', '#bef264');
+          } else if (bType === 'CHAIN') {
+            triggerFlushSuction();
+          }
+          updateHUD();
+          return;
+        }
+
+        if (game.bonusPickup.timer <= 0) {
+          clearAllPickupIcons();
+          game.bonusSpawnTimer = BONUS_RESPAWN_DELAY;
+          updateHUD();
+          return;
+        }
+
+        renderStatusBadges();
+        return;
+      }
+
+      game.bonusSpawnTimer = Math.max(0, game.bonusSpawnTimer - dt);
+      if (game.bonusSpawnTimer <= 0) {
+        spawnRandomBonusOnPlatform();
+        updateHUD();
+      }
+    }
+
+    function updatePullChainSystem(dt) {
+      if (game.suckedCacas.length > 0) {
+        let respawnedAny = false;
+        for (let i = game.suckedCacas.length - 1; i >= 0; i--) {
+          const s = game.suckedCacas[i];
+          s.suckProgress = Math.min(1, s.suckProgress + dt * 3.8);
+          s.respawnTimer -= dt;
+
+          if (s.respawnTimer <= 0) {
+            const bowl = game.toilets && game.toilets.length > 0
+              ? game.toilets[i % game.toilets.length]
+              : { x: s.targetX, y: s.targetY + 22, pulseFlash: 0 };
+            if (bowl) bowl.pulseFlash = 1.0;
+
+            const bowlPlat = game.platforms.find(pl => Math.abs(pl.y - bowl.y) <= 12) || game.platforms[0];
+            const launchDir = bowl.x > W * 0.5 ? -1 : 1;
+            const restored = createCacaInstance({
+              kind: s.kind === 'BOSS' ? 'THROWER' : s.kind,
+              x: bowl.x,
+              y: bowl.y - 22,
+              minX: bowlPlat ? bowlPlat.x + 20 : 80,
+              maxX: bowlPlat ? bowlPlat.x + bowlPlat.w - 20 : 880,
+              speed: s.speed,
+              bodyColor: s.bodyColor,
+              spikeColor: s.spikeColor,
+              hp: s.kind === 'BOSS' ? (LEVELS[game.levelIndex].enemyHp || 2) : s.hp
+            }, game.cacabots.length);
+
+            if (typeof s.roleGroup === 'number') {
+              restored.roleGroup = s.roleGroup;
+            }
+            restored.dir = launchDir;
+            restored.vx = launchDir * 115;
+            restored.vy = -215;
+            restored.aiState = 'DROPPING';
+            game.cacabots.push(restored);
+            ensureEnemyGroupBalance();
+            spawnParticles(bowl.x, bowl.y - 20, '#92400e', 12);
+            game.suckedCacas.splice(i, 1);
+            respawnedAny = true;
+          }
+        }
+
+        if (respawnedAny) {
+          audio.playSpawn();
+        }
+        updateHUD();
+      }
+    }
+
     function spawnNextSequentialIngredient() {
       if (game.currentIngredientIndex >= game.ingredients.length) {
         game.activeIngredient = null;
@@ -3144,6 +4923,14 @@
         y: spawnY,
         collected: false
       };
+
+      syncEnemyRoleFlags();
+      for (const v of game.cacabots) {
+        if (v.kind !== 'BOSS' && v.isCollectorRole) {
+          v.aiTimer = 0.05;
+          v.targetLadder = null;
+        }
+      }
 
       spawnParticles(spawnX, spawnY, '#fde047', 12);
     }
@@ -3191,6 +4978,9 @@
         game.screenShake = Math.max(0, game.screenShake - dt * 1.8);
       }
 
+      updateUnifiedBonusSystem(dt);
+      updatePullChainSystem(dt);
+
       for (let i = game.lightningBolts.length - 1; i >= 0; i--) {
         game.lightningBolts[i].life -= dt;
         if (game.lightningBolts[i].life <= 0) game.lightningBolts.splice(i, 1);
@@ -3235,7 +5025,6 @@
         }
       }
 
-      // Réapparition différée des cacas : 2 secondes d'attente puis 0,5 seconde de vibration dans la cuvette
       for (const bowl of game.toilets) {
         if (bowl.pulseFlash > 0) {
           bowl.pulseFlash = Math.max(0, bowl.pulseFlash - dt * 2.0);
@@ -3259,7 +5048,6 @@
         }
       }
 
-      // Collecte des ingrédients uniquement lorsque le joueur est au sol ou sur une échelle (pas en plein saut)
       const canCollectNow = p.grounded || p.climbing;
       const targetIng = game.activeIngredient || game.carriedIngredient;
       if (canCollectNow && targetIng && !targetIng.collected) {
@@ -3283,11 +5071,27 @@
           game.ingredientSpawnTimer = game.currentIngredientIndex < game.ingredients.length
             ? INGREDIENT_RESPAWN_DELAY
             : 0;
+          syncEnemyRoleFlags();
           updateHUD();
         }
       }
 
-      // Fourchettes lancées par le héros
+      if (!bp.isBossOnlyStage && game.currentIngredientIndex >= game.ingredients.length && !game.activeIngredient) {
+        const distToDish = Math.hypot(p.x - game.machine.x, heroCenterY - (game.machine.y - 16));
+        if (distToDish < 48) {
+          audio.levelClear();
+          spawnParticles(game.machine.x, game.machine.y - 16, '#fde047', 26);
+          addScore(500, game.machine.x, game.machine.y - 44, 'PLAT PRÊT ! +500', '#fde047');
+
+          if (game.levelIndex + 1 < LEVELS.length) {
+            openStageIntro(game.levelIndex + 1);
+          } else {
+            showVictoryEndScreen();
+          }
+          return;
+        }
+      }
+
       for (let i = game.forks.length - 1; i >= 0; i--) {
         const f = game.forks[i];
         f.x += f.vx * dt;
@@ -3304,7 +5108,8 @@
         for (let vi = game.cacabots.length - 1; vi >= 0; vi--) {
           const v = game.cacabots[vi];
           if (Math.hypot(f.x - v.x, f.y - v.y) < f.radius + v.radius + 5) {
-            v.hp -= 1;
+            const dmg = f.oneShot ? v.hp : 1;
+            v.hp -= dmg;
             const hitDir = f.vx >= 0 ? 1 : -1;
             v.dir = hitDir;
             game.forks.splice(i, 1);
@@ -3340,30 +5145,25 @@
                 kind: v.kind,
                 speed: v.speed,
                 bodyColor: v.bodyColor,
-                spikeColor: v.spikeColor
+                spikeColor: v.spikeColor,
+                roleGroup: v.roleGroup
               };
 
               if (v.carriedIngredient) {
-                const dropX = Math.max(85, Math.min(W - 85, v.x));
-                const platBelow = game.platforms.find(pl => dropX >= pl.x && dropX <= pl.x + pl.w && pl.y >= v.y - 10) || getSupportingPlatform(dropX, v.y + v.radius, 35) || game.platforms[0];
-                const dropY = platBelow ? platBelow.y - 24 : v.y;
-                game.activeIngredient = {
-                  type: v.carriedIngredient.type,
-                  index: v.carriedIngredient.index,
-                  x: dropX,
-                  y: dropY,
-                  collected: false
-                };
-                game.carriedIngredient = null;
-                v.carriedIngredient = null;
+                dropIngredientFromCarrier(v, true);
               }
               game.cacabots.splice(vi, 1);
+              ensureEnemyGroupBalance();
               audio.playForkHit(true);
               spawnParticles(v.x, v.y, '#78350f', wasBoss ? 60 : 34);
               spawnParticles(v.x, v.y, '#b45309', wasBoss ? 40 : 22);
               spawnParticles(v.x, v.y, '#d97706', wasBoss ? 24 : 14);
               game.screenShake = Math.max(game.screenShake, wasBoss ? 0.9 : 0.28);
-              addScore(wasBoss ? 2500 : 250, v.x, v.y - 32, wasBoss ? 'BOSS KO ! +2500' : 'EXPLOSION ! +250', '#fb7185');
+              const ptsAwarded = wasBoss ? 2500 : 250;
+              const hitLabel = f.oneShot
+                ? (wasBoss ? '🔪 BOSS ONE-SHOT ! +2500' : '🔪 ONE-SHOT ! +250')
+                : (wasBoss ? 'BOSS KO ! +2500' : 'EXPLOSION ! +250');
+              addScore(ptsAwarded, v.x, v.y - 32, hitLabel, '#fb7185');
 
               if (wasBoss && bp.isBossOnlyStage) {
                 updateHUD();
@@ -3376,7 +5176,6 @@
               }
               updateHUD();
             } else {
-              // Premier coup : 0,5 s de stabilisation, puis gros yeux blancs, puis air furax
               v.hitStabilizeTimer = 0.5;
               v.hitWideEyesTimer = 0.55;
               v.furaxAfterHit = true;
@@ -3390,7 +5189,6 @@
         }
       }
 
-      // Projectiles cacas
       for (let i = game.poopProjectiles.length - 1; i >= 0; i--) {
         const poop = game.poopProjectiles[i];
         poop.x += poop.vx * dt;
@@ -3424,113 +5222,228 @@
             applyDamagePoints(1, 'GROS CACA ! -1 PV');
             if (game.status !== 'PLAYING') return;
           } else {
-            p.nauseaTimer = 3.4;
+            const hadNausea = p.nauseaTimer > 0;
+            p.nauseaTimer = 3.2;
             audio.playNausea();
-            spawnParticles(p.x, p.y - 24, '#86efac', 16);
-            addScore(0, p.x, p.y - 48, 'RALENTI & VOMISSEMENT !', '#86efac');
+            spawnParticles(p.x, p.y - 22, '#86efac', 14);
+            addScore(0, p.x, p.y - 48, hadNausea ? '🤢 NAUSÉE PROLONGÉE !' : '🤢 NAUSÉE ! VITESSE ÷2', '#86efac');
             renderStatusBadges();
           }
         }
       }
 
-      // Mise à jour des ennemis cacas et du Boss
       for (let vi = game.cacabots.length - 1; vi >= 0; vi--) {
         const v = game.cacabots[vi];
         if (v.hpFuryTimer > 0) v.hpFuryTimer = Math.max(0, v.hpFuryTimer - dt);
         if (v.screamTimer > 0) v.screamTimer = Math.max(0, v.screamTimer - dt);
         if (v.crazedTimer > 0) v.crazedTimer = Math.max(0, v.crazedTimer - dt);
+        if (v.carryCooldown > 0) v.carryCooldown = Math.max(0, v.carryCooldown - dt);
 
         if (v.kind === 'BOSS' && v.rageBurstRemaining > 0) {
           v.rageBurstTimer -= dt;
           if (v.rageBurstTimer <= 0) {
             v.rageBurstRemaining--;
-            v.rageBurstTimer = 0.42;
-            const spreadX = p.x + (v.rageBurstRemaining - 1) * 95;
-            launchPoopProjectile(v, spreadX, p.y - 18, true);
+            v.rageBurstTimer = 0.28;
+            const spreadOffset = (v.rageBurstRemaining - 1) * 155;
+            const targetX = Math.max(110, Math.min(W - 110, p.x + spreadOffset));
+            launchPoopProjectile(v, targetX, p.y - 18, true);
           }
         }
 
         if (v.kind === 'BOSS') {
-          const midMinX = 395;
-          const midMaxX = 565;
-          const homeY = BOSS_HOME_Y - v.radius;
-          const lowerCenterY = 615 - v.radius;
-          const bossHopAmp = 14;
-          const bossHopFreq = 8.5;
+          const bossSpeed = v.speed * (v.hpFuryTimer > 0 || v.crazedTimer > 0 ? 1.48 : 1.18);
+          v.poopCooldown = Math.max(0, v.poopCooldown - dt);
+          v.bossLeapCooldown = Math.max(0, v.bossLeapCooldown - dt);
+          v.bossWalkCycle += dt * (v.hpFuryTimer > 0 || v.crazedTimer > 0 ? 14 : 9);
 
-          v.poopCooldown -= dt;
-          if (v.poopCooldown <= 0) {
-            v.poopCooldown = v.hpFuryTimer > 0 ? 1.4 : 3.0;
-            const aimX = Math.max(240, Math.min(720, p.x + (Math.random() - 0.5) * 70));
-            launchPoopProjectile(v, aimX, p.y - 18, false);
+          const isBossFalling = v.aiState === 'DROPPING' || v.vy !== 0;
+
+          if (!isBossFalling) {
+            const onFloor = Math.abs((v.y + v.radius) - 615) <= 14;
+            const bossFootY = v.y + v.radius;
+
+            if (onFloor) {
+              v.bossFloorStayTimer -= dt;
+              v.bossFloorDirTimer -= dt;
+              if (v.bossFloorDirTimer <= 0) {
+                v.bossFloorDirTimer = 0.75 + Math.random() * 0.65;
+                v.dir = Math.random() < 0.65 ? (p.x >= v.x ? 1 : -1) : -v.dir;
+              }
+              v.x += v.dir * bossSpeed * 1.12 * dt;
+
+              const floorLeftBound = 75 + v.radius * 1.1;
+              const floorRightBound = W - 75 - v.radius * 1.1;
+              if (v.x <= floorLeftBound) {
+                v.x = floorLeftBound;
+                v.dir = 1;
+              } else if (v.x >= floorRightBound) {
+                v.x = floorRightBound;
+                v.dir = -1;
+              }
+
+              if (v.poopCooldown <= 0 && Math.abs(p.x - v.x) < 420) {
+                v.poopCooldown = 2.1;
+                launchPoopProjectile(v, p.x, p.y - 18, false);
+              }
+
+              if (v.bossFloorStayTimer <= 0 && v.bossLeapCooldown <= 0) {
+                v.bossFloorStayTimer = 3.2;
+                v.bossLeapCooldown = 2.6;
+                v.vy = -660;
+                v.vx = (480 - v.x) * 1.25;
+                v.aiState = 'DROPPING';
+              }
+            } else {
+              const curBossPlat = game.platforms.find(
+                pl => pl.y < 600 && v.x >= pl.x - 10 && v.x <= pl.x + pl.w + 10 && Math.abs(bossFootY - pl.y) <= 22
+              );
+
+              if (curBossPlat) {
+                v.bossPlatformStayTimer -= dt;
+                const leftEdge = curBossPlat.x + v.radius * 1.05;
+                const rightEdge = curBossPlat.x + curBossPlat.w - v.radius * 1.05;
+
+                if (v.bossPlatformStayTimer <= 0) {
+                  const goRightEdge = (rightEdge - v.x) <= (v.x - leftEdge);
+                  v.bossDescendEdgeDir = goRightEdge ? 1 : -1;
+                  v.dir = v.bossDescendEdgeDir;
+                  v.aiState = 'BOSS_DESCEND_EDGE';
+                  v.bossPlatformStayTimer = 3.6;
+                } else if (v.aiState === 'BOSS_DESCEND_EDGE') {
+                  v.dir = v.bossDescendEdgeDir;
+                  v.x += v.dir * bossSpeed * 1.15 * dt;
+                  if (v.dir > 0 && v.x >= rightEdge - 4) {
+                    v.x = rightEdge + 6;
+                    v.vy = 40;
+                    v.vx = 65;
+                    v.aiState = 'DROPPING';
+                  } else if (v.dir < 0 && v.x <= leftEdge + 4) {
+                    v.x = leftEdge - 6;
+                    v.vy = 40;
+                    v.vx = -65;
+                    v.aiState = 'DROPPING';
+                  }
+                } else {
+                  if (v.bossPassesDone < v.bossTargetPasses) {
+                    v.x += v.dir * bossSpeed * dt;
+                    if (v.x >= rightEdge) {
+                      v.x = rightEdge;
+                      v.dir = -1;
+                      v.bossPassesDone++;
+                    } else if (v.x <= leftEdge) {
+                      v.x = leftEdge;
+                      v.dir = 1;
+                      v.bossPassesDone++;
+                    }
+                  } else {
+                    const goRightEdge = (rightEdge - v.x) <= (v.x - leftEdge);
+                    v.bossDescendEdgeDir = goRightEdge ? 1 : -1;
+                    v.dir = v.bossDescendEdgeDir;
+                    v.aiState = 'BOSS_DESCEND_EDGE';
+                  }
+                }
+              } else {
+                v.x += v.dir * bossSpeed * dt;
+                if (v.x < 110) {
+                  v.x = 110;
+                  v.dir = 1;
+                } else if (v.x > W - 110) {
+                  v.x = W - 110;
+                  v.dir = -1;
+                }
+              }
+
+              if (v.poopCooldown <= 0 && Math.abs(p.x - v.x) < 460) {
+                v.poopCooldown = 2.0;
+                launchPoopProjectile(v, p.x, p.y - 18, false);
+              }
+            }
           }
 
-          if (v.aiState === 'PATROL') {
-            v.x += v.dir * v.speed * dt;
-            if (v.x <= midMinX) {
-              v.x = midMinX;
-              v.dir = 1;
-            } else if (v.x >= midMaxX) {
-              v.x = midMaxX;
-              v.dir = -1;
-            }
-            const hop = Math.abs(Math.sin(game.time * bossHopFreq + v.phase)) * bossHopAmp;
-            v.y = homeY - hop;
-
-            v.bossPlatformStayTimer -= dt;
-            if (v.bossPlatformStayTimer <= 0) {
-              v.bossPlatformStayTimer = 3.0 + Math.random() * 1.0;
-              v.aiState = 'BOSS_JUMP_DOWN';
-              const jumpDir = v.x < W * 0.5 ? 1 : -1;
-              v.vx = jumpDir * 95;
-              v.vy = -245;
-              audio.jump();
-            }
-          } else if (v.aiState === 'BOSS_JUMP_DOWN') {
-            v.vy += gravity * dt;
-            v.x = Math.max(midMinX, Math.min(midMaxX, v.x + v.vx * dt));
+          if (v.aiState === 'DROPPING' || v.vy !== 0) {
+            const prevBossBottom = v.y + v.radius;
+            v.vy += gravity * 0.85 * dt;
             v.y += v.vy * dt;
-            if (v.vy > 0 && v.y >= lowerCenterY) {
-              v.y = lowerCenterY;
+            v.x += v.vx * dt;
+            v.x = Math.max(95, Math.min(W - 95, v.x));
+
+            let landedBossPlat = null;
+            if (v.vy > 0) {
+              for (const plat of game.platforms) {
+                const withinPlat = v.x >= plat.x - 8 && v.x <= plat.x + plat.w + 8;
+                const nextBossBottom = v.y + v.radius;
+                if (withinPlat && prevBossBottom <= plat.y + 16 && nextBossBottom >= plat.y) {
+                  landedBossPlat = plat;
+                  break;
+                }
+              }
+            }
+
+            if (landedBossPlat) {
+              v.y = landedBossPlat.y - v.radius;
               v.vy = 0;
               v.vx = 0;
-              v.bossFloorStayTimer = 2.6 + Math.random() * 0.8;
-              v.aiState = 'BOSS_FLOOR_PATROL';
-            }
-          } else if (v.aiState === 'BOSS_FLOOR_PATROL') {
-            v.x += v.dir * v.speed * dt;
-            if (v.x <= midMinX) {
-              v.x = midMinX;
-              v.dir = 1;
-            } else if (v.x >= midMaxX) {
-              v.x = midMaxX;
-              v.dir = -1;
-            }
-            const hop = Math.abs(Math.sin(game.time * bossHopFreq + v.phase)) * bossHopAmp;
-            v.y = lowerCenterY - hop;
-
-            v.bossFloorStayTimer -= dt;
-            if (v.bossFloorStayTimer <= 0) {
-              v.aiState = 'BOSS_CLIMB_BACK';
-            }
-          } else if (v.aiState === 'BOSS_CLIMB_BACK') {
-            v.x += (W * 0.5 - v.x) * Math.min(1, dt * 5);
-            v.y -= 175 * dt;
-            if (v.y <= homeY) {
-              v.y = homeY;
-              v.bossPlatformStayTimer = 3.0 + Math.random() * 1.0;
-              v.aiState = 'PATROL';
+              const isFloorLanding = Math.abs(landedBossPlat.y - 615) <= 12;
+              v.aiState = isFloorLanding ? 'BOSS_FLOOR' : 'PATROL';
+              v.bossPassesDone = 0;
+              v.bossTargetPasses = 2;
+              v.bossPlatformStayTimer = 3.4;
+              v.bossFloorStayTimer = 3.2;
+              v.bossFloorDirTimer = 0.85;
+              if (!isFloorLanding) {
+                v.dir = v.x < W * 0.5 ? 1 : -1;
+              }
+              game.screenShake = Math.max(game.screenShake, isFloorLanding ? 0.55 : 0.25);
+              spawnParticles(v.x, landedBossPlat.y, '#5e3720', isFloorLanding ? 18 : 10);
+            } else if (v.y + v.radius >= 615) {
+              v.y = 615 - v.radius;
+              v.vy = 0;
+              v.vx = 0;
+              v.aiState = 'BOSS_FLOOR';
+              v.bossFloorStayTimer = 3.2;
+              v.bossFloorDirTimer = 0.85;
+              game.screenShake = Math.max(game.screenShake, 0.55);
+              spawnParticles(v.x, 615, '#5e3720', 18);
             }
           }
         } else {
-          // Cycle de 3 secondes : 3s agressif puis 3s d'errance aléatoire
-          v.modeTimer -= dt;
-          if (v.modeTimer <= 0) {
-            v.modeTimer = 3.0;
-            v.isAggressiveMode = !v.isAggressiveMode;
-            if (!v.isAggressiveMode) {
-              v.dir = Math.random() < 0.5 ? -1 : 1;
-              v.targetLadder = null;
+          if (v.carriedIngredient) {
+            v.carryTimer -= dt;
+            v.carriedIngredient.x = v.x;
+            v.carriedIngredient.y = v.y - v.radius - 16;
+            if (game.carriedIngredient) {
+              game.carriedIngredient.x = v.x;
+              game.carriedIngredient.y = v.y - v.radius - 16;
+            }
+            if (v.carryTimer <= 0) {
+              dropIngredientFromCarrier(v, true);
+            }
+          }
+
+          syncEnemyRoleFlags();
+
+          const shouldChaseIngredient = Boolean(
+            v.isCollectorRole &&
+            !v.carriedIngredient &&
+            v.carryCooldown <= 0 &&
+            game.activeIngredient &&
+            !game.activeIngredient.collected &&
+            !game.carriedIngredient
+          );
+
+          if (shouldChaseIngredient) {
+            v.isAggressiveMode = false;
+          } else if (v.roleGroup !== game.activeCollectorGroup && !v.carriedIngredient) {
+            v.isAggressiveMode = true;
+          } else {
+            v.modeTimer -= dt;
+            if (v.modeTimer <= 0) {
+              v.modeTimer = 3.0;
+              v.isAggressiveMode = !v.isAggressiveMode;
+              if (!v.isAggressiveMode) {
+                v.dir = Math.random() < 0.5 ? -1 : 1;
+                v.targetLadder = null;
+              }
             }
           }
 
@@ -3546,7 +5459,7 @@
 
           v.poopCooldown = Math.max(0, v.poopCooldown - dt);
           const isSameLevelOrAbove = v.y <= p.y + 12;
-          if (canAct && v.poopCooldown <= 0 && isSameLevelOrAbove && Math.hypot(p.x - v.x, p.y - v.y) < 460) {
+          if (canAct && !shouldChaseIngredient && v.poopCooldown <= 0 && isSameLevelOrAbove && Math.hypot(p.x - v.x, p.y - v.y) < 460) {
             v.poopCooldown = 3.0;
             launchPoopProjectile(v, p.x, p.y - 18, false);
           }
@@ -3554,98 +5467,177 @@
           const curPlat = getSupportingPlatform(v.x, v.y + v.radius, 18);
           const footY = v.y + v.radius;
           const dyHero = p.y - v.y;
-          const speedPace = (v.furaxAfterHit ? 1.32 : 1.08) * (v.isAggressiveMode ? 1.15 : 0.92);
+          const speedPace = (v.furaxAfterHit ? 1.32 : 1.08) * (v.isAggressiveMode ? 1.15 : 0.96);
 
           if (v.aiState !== 'CLIMBING' && v.aiState !== 'DROPPING' && !isFootSupportedByPlatform(v.x, footY, 7)) {
             v.aiState = 'DROPPING';
-            v.vx = v.dir * v.speed * speedPace * 0.85;
+            v.vx = v.dir * v.speed * speedPace * 0.9;
             v.vy = Math.max(v.vy, 30);
           }
 
-          if (canAct) {
-            // Anti-blocage si l'ennemi n'avance plus sur les côtés ou sur un bord
-            const movedDist = Math.hypot(v.x - (v.stuckCheckX ?? v.x), v.y - (v.stuckCheckY ?? v.y));
-            if (movedDist > 4 || v.aiState === 'CLIMBING' || v.aiState === 'DROPPING') {
-              v.stuckCheckX = v.x;
-              v.stuckCheckY = v.y;
-              v.stuckTimer = 0;
+          const activeIngTarget = shouldChaseIngredient ? game.activeIngredient : null;
+          v.chasingIngredient = Boolean(activeIngTarget);
+          const ingredientSpeedBoost = activeIngTarget ? 1.18 : 1.0;
+
+          if (canAct && activeIngTarget && !activeIngTarget.collected && !game.carriedIngredient) {
+            if (Math.abs(v.x - activeIngTarget.x) < v.radius + 16 && Math.abs(v.y - activeIngTarget.y) < v.radius + 20) {
+              const taken = {
+                type: activeIngTarget.type,
+                index: activeIngTarget.index,
+                x: v.x,
+                y: v.y - v.radius - 16
+              };
+              v.carriedIngredient = taken;
+              v.carryTimer = ENEMY_CARRY_DURATION;
+              game.carriedIngredient = {
+                ...taken,
+                carrier: v,
+                collected: false
+              };
+              game.activeIngredient = null;
+              syncEnemyRoleFlags();
+              audio.playSpawn();
+              spawnParticles(v.x, v.y - v.radius, '#fde047', 14);
+              game.floatingTexts.push({
+                x: v.x,
+                y: v.y - v.radius - 30,
+                text: 'VOLÉ ! (4s)',
+                color: '#fbbf24',
+                life: 1.0,
+                maxLife: 1.0
+              });
+            }
+          }
+
+          const handlePlatformEdgeAction = (plat, edgeSide) => {
+            const targetX = activeIngTarget ? activeIngTarget.x : p.x;
+            const targetFootY = activeIngTarget ? (activeIngTarget.y + 18) : p.y;
+            const targetIsBelow = targetFootY > footY + 14;
+            const targetInEdgeDir = (edgeSide < 0 && targetX < v.x + 25) || (edgeSide > 0 && targetX > v.x - 25);
+            const jumpLandingX = edgeSide < 0 ? (plat.x - 26) : (plat.x + plat.w + 26);
+            const canJumpSafely = footY < 575 && jumpLandingX > 82 && jumpLandingX < W - 82 && hasPlatformDirectlyBelow(jumpLandingX, footY, 210);
+
+            if (canJumpSafely && (targetIsBelow || targetInEdgeDir || Math.random() < 0.45)) {
+              v.x = edgeSide < 0 ? (plat.x - 6) : (plat.x + plat.w + 6);
+              v.dir = edgeSide;
+              v.vx = edgeSide * v.speed * speedPace * 1.15;
+              v.vy = -210;
+              v.aiState = 'DROPPING';
+              v.targetLadder = null;
+              v.edgeStagnationTimer = 0;
+              return true;
             } else {
-              v.stuckTimer = (v.stuckTimer || 0) + dt;
-              if (v.stuckTimer >= 0.45) {
-                v.stuckTimer = 0;
-                v.stuckCheckX = v.x;
-                v.stuckCheckY = v.y;
-                if (v.x <= 92) {
-                  v.x = 96;
-                  v.dir = 1;
-                } else if (v.x >= W - 92) {
-                  v.x = W - 96;
-                  v.dir = -1;
+              v.dir = -edgeSide;
+              const safeMargin = v.radius + 10;
+              v.x = edgeSide < 0
+                ? Math.min(plat.x + plat.w - safeMargin, plat.x + safeMargin + 6)
+                : Math.max(plat.x + safeMargin, plat.x + plat.w - safeMargin - 6);
+              v.aiState = 'PATROL';
+              v.targetLadder = null;
+              v.aiTimer = 0.55;
+              v.edgeStagnationTimer = 0;
+              return false;
+            }
+          };
+
+          if (canAct) {
+            const deltaX = Math.abs(v.x - (v.lastEdgeCheckX ?? v.x));
+            if (deltaX > 6 || v.aiState === 'CLIMBING' || v.aiState === 'DROPPING') {
+              v.lastEdgeCheckX = v.x;
+              v.edgeStagnationTimer = 0;
+            } else {
+              v.edgeStagnationTimer = (v.edgeStagnationTimer || 0) + dt;
+              if (v.edgeStagnationTimer >= 0.25) {
+                v.edgeStagnationTimer = 0;
+                v.lastEdgeCheckX = v.x;
+                if (curPlat) {
+                  const distLeft = v.x - curPlat.x;
+                  const distRight = (curPlat.x + curPlat.w) - v.x;
+                  if (distLeft <= v.radius + 18) {
+                    handlePlatformEdgeAction(curPlat, -1);
+                  } else if (distRight <= v.radius + 18) {
+                    handlePlatformEdgeAction(curPlat, 1);
+                  } else {
+                    v.dir = -v.dir || 1;
+                    v.x += v.dir * 12;
+                    v.aiState = 'PATROL';
+                    v.targetLadder = null;
+                  }
                 } else {
                   v.dir = -v.dir || 1;
-                  v.x += v.dir * 10;
+                  v.x = Math.max(84, Math.min(W - 84, v.x + v.dir * 12));
                 }
+              }
+            }
+
+            if (activeIngTarget && (v.aiState === 'PATROL' || v.aiState === 'SEEK_LADDER')) {
+              const ingFootY = activeIngTarget.y + 18;
+              const dyIng = ingFootY - footY;
+              if (Math.abs(dyIng) > 16) {
+                const ladderForIng = findBestLadderTowardTarget(v, activeIngTarget.x, ingFootY);
+                if (ladderForIng) {
+                  v.aiState = 'SEEK_LADDER';
+                  v.targetLadder = ladderForIng.ladder;
+                  v.climbDir = ladderForIng.climbDir;
+                  if (Math.abs(ladderForIng.entryX - v.x) > 5) {
+                    v.dir = ladderForIng.entryX >= v.x ? 1 : -1;
+                  }
+                } else {
+                  v.aiState = 'PATROL';
+                  v.targetLadder = null;
+                  if (Math.abs(activeIngTarget.x - v.x) > 6) {
+                    v.dir = activeIngTarget.x >= v.x ? 1 : -1;
+                  }
+                }
+              } else {
                 v.aiState = 'PATROL';
                 v.targetLadder = null;
-                v.aiTimer = 0.85;
+                if (Math.abs(activeIngTarget.x - v.x) > 5) {
+                  v.dir = activeIngTarget.x >= v.x ? 1 : -1;
+                }
               }
             }
 
             if (v.aiState === 'PATROL') {
-              let nextVX = v.x + v.dir * v.speed * speedPace * dt;
+              let nextVX = v.x + v.dir * v.speed * speedPace * ingredientSpeedBoost * dt;
 
-              // Garde-fou strict contre les bords gauche et droit de l'écran
               if (nextVX <= 76) {
-                nextVX = 78;
+                nextVX = 80;
                 v.dir = 1;
               } else if (nextVX >= W - 76) {
-                nextVX = W - 78;
+                nextVX = W - 80;
                 v.dir = -1;
               }
 
               if (curPlat) {
-                const isPastLeftEdge = nextVX < curPlat.x - 2;
-                const isPastRightEdge = nextVX > curPlat.x + curPlat.w + 2;
+                const edgeBuffer = v.radius + 4;
+                const isAtLeftEdge = nextVX <= curPlat.x + edgeBuffer && v.dir < 0;
+                const isAtRightEdge = nextVX >= curPlat.x + curPlat.w - edgeBuffer && v.dir > 0;
 
-                if (isPastLeftEdge || isPastRightEdge) {
-                  const fallDir = isPastLeftEdge ? -1 : 1;
-                  const dropCheckX = curPlat.x + (isPastLeftEdge ? -10 : curPlat.w + 10);
-                  if (!hasPlatformDirectlyBelow(dropCheckX, footY, 175) && footY < 580 && dropCheckX > 76 && dropCheckX < W - 76) {
-                    v.x = dropCheckX;
-                    v.dir = fallDir;
-                    v.vx = fallDir * v.speed * speedPace * 0.9;
-                    v.vy = 20;
-                    v.aiState = 'DROPPING';
-                    nextVX = v.x;
-                  } else {
-                    v.dir = -fallDir;
-                    nextVX = Math.max(
-                      Math.max(78, curPlat.x + v.radius + 8),
-                      Math.min(Math.min(W - 78, curPlat.x + curPlat.w - v.radius - 8), v.x - fallDir * 10)
-                    );
-                  }
+                if (isAtLeftEdge) {
+                  handlePlatformEdgeAction(curPlat, -1);
+                  nextVX = v.x;
+                } else if (isAtRightEdge) {
+                  handlePlatformEdgeAction(curPlat, 1);
+                  nextVX = v.x;
                 }
               }
 
               v.x = nextVX;
               v.aiTimer -= dt;
 
-              if (v.aiTimer <= 0) {
+              if (!activeIngTarget && v.aiTimer <= 0) {
                 if (v.isAggressiveMode) {
-                  const ladderOptions = findNearbyCacaLadders(v);
-                  if (ladderOptions.length > 0 && Math.abs(dyHero) > 18) {
-                    const preferred = ladderOptions.find(opt =>
-                      (p.y < v.y && opt.climbDir < 0) || (p.y > v.y && opt.climbDir > 0)
-                    );
-                    const chosen = preferred || ladderOptions[0];
+                  const bestHeroLadder = findBestLadderTowardTarget(v, p.x, p.y);
+                  if (bestHeroLadder && Math.abs(dyHero) > 18) {
                     v.aiState = 'SEEK_LADDER';
-                    v.targetLadder = chosen.ladder;
-                    v.climbDir = chosen.climbDir;
-                    v.dir = chosen.entryX >= v.x ? 1 : -1;
+                    v.targetLadder = bestHeroLadder.ladder;
+                    v.climbDir = bestHeroLadder.climbDir;
+                    v.dir = bestHeroLadder.entryX >= v.x ? 1 : -1;
                     v.aiTimer = 3.2;
                   } else {
                     v.dir = p.x >= v.x ? 1 : -1;
-                    v.aiTimer = 0.65 + Math.random() * 0.6;
+                    v.aiTimer = 0.55 + Math.random() * 0.5;
                   }
                 } else {
                   const ladderOptions = findNearbyCacaLadders(v);
@@ -3665,166 +5657,180 @@
             } else if (v.aiState === 'SEEK_LADDER') {
               if (!v.targetLadder) {
                 v.aiState = 'PATROL';
-                v.aiTimer = 0.8;
+                v.aiTimer = 0.5;
               } else {
                 const entryX = getLadderXAtY(v.targetLadder, footY);
                 const dxLadder = entryX - v.x;
-                const step = v.speed * speedPace * dt;
-                if (Math.abs(dxLadder) <= step + 3) {
+                const step = v.speed * speedPace * ingredientSpeedBoost * dt;
+                if (Math.abs(dxLadder) <= step + 4) {
                   v.x = entryX;
                   v.aiState = 'CLIMBING';
                 } else {
                   v.dir = dxLadder > 0 ? 1 : -1;
-                  v.x += v.dir * step;
+                  const nextSeekX = v.x + v.dir * step;
+                  if (curPlat && (nextSeekX <= curPlat.x + v.radius + 2 || nextSeekX >= curPlat.x + curPlat.w - v.radius - 2)) {
+                    handlePlatformEdgeAction(curPlat, v.dir);
+                  } else {
+                    v.x = nextSeekX;
+                  }
                 }
                 v.aiTimer -= dt;
-                if (v.aiTimer <= 0) {
+                if (v.aiTimer <= 0 && !activeIngTarget) {
                   v.aiState = 'PATROL';
                   v.targetLadder = null;
+                  v.aiTimer = 0.6;
                 }
               }
             } else if (v.aiState === 'CLIMBING') {
-              if (!v.targetLadder) {
+              const l = v.targetLadder;
+              if (!l) {
                 v.aiState = 'PATROL';
-                v.aiTimer = 0.8 + Math.random() * 0.8;
               } else {
-                const climbSpd = (v.furaxAfterHit ? 126 : 108);
-                v.y += v.climbDir * climbSpd * dt;
-                const newFootY = v.y + v.radius;
-                v.x = getLadderXAtY(v.targetLadder, newFootY);
+                const climbRate = v.speed * speedPace * ingredientSpeedBoost * 0.85;
+                v.y += v.climbDir * climbRate * dt;
+                v.x = getLadderXAtY(l, v.y + v.radius);
 
-                const reachedTop = v.climbDir < 0 && newFootY <= v.targetLadder.top;
-                const reachedBottom = v.climbDir > 0 && newFootY >= v.targetLadder.bottom;
-                if (reachedTop || reachedBottom) {
-                  const landFootY = reachedTop ? v.targetLadder.top : v.targetLadder.bottom;
-                  v.y = landFootY - v.radius;
+                if (v.climbDir < 0 && v.y + v.radius <= l.top) {
+                  v.y = l.top - v.radius;
+                  v.x = l.topX !== undefined ? l.topX : l.x;
                   v.aiState = 'PATROL';
-                  v.aiTimer = 0.75 + Math.random() * 0.85;
                   v.targetLadder = null;
-                }
-              }
-            } else if (v.aiState === 'DROPPING') {
-              const prevFootY = v.y + v.radius;
-              v.vy += gravity * dt;
-              v.x = Math.max(78, Math.min(W - 78, v.x + v.vx * dt));
-              v.y += v.vy * dt;
-              const nextFootY = v.y + v.radius;
-
-              if (v.vy >= 0) {
-                for (const plat of game.platforms) {
-                  if (v.x >= plat.x - 2 && v.x <= plat.x + plat.w + 2 && prevFootY <= plat.y + 8 && nextFootY >= plat.y) {
-                    v.y = plat.y - v.radius;
-                    v.vy = 0;
-                    v.vx = 0;
-                    v.aiState = 'PATROL';
-                    v.aiTimer = 0.75 + Math.random() * 0.9;
-                    break;
+                  if (activeIngTarget) {
+                    v.dir = activeIngTarget.x >= v.x ? 1 : -1;
+                  } else if (v.isAggressiveMode) {
+                    v.dir = p.x >= v.x ? 1 : -1;
+                  } else {
+                    v.dir = Math.random() < 0.5 ? -1 : 1;
                   }
+                  v.aiTimer = 0.45 + Math.random() * 0.5;
+                } else if (v.climbDir > 0 && v.y + v.radius >= l.bottom) {
+                  v.y = l.bottom - v.radius;
+                  v.x = l.bottomX !== undefined ? l.bottomX : l.x;
+                  v.aiState = 'PATROL';
+                  v.targetLadder = null;
+                  if (activeIngTarget) {
+                    v.dir = activeIngTarget.x >= v.x ? 1 : -1;
+                  } else if (v.isAggressiveMode) {
+                    v.dir = p.x >= v.x ? 1 : -1;
+                  } else {
+                    v.dir = Math.random() < 0.5 ? -1 : 1;
+                  }
+                  v.aiTimer = 0.45 + Math.random() * 0.5;
                 }
               }
+            }
+          }
 
-              if (v.y > H + 30) {
-                const deathSpec = {
-                  kind: v.kind,
-                  speed: v.speed,
-                  bodyColor: v.bodyColor,
-                  spikeColor: v.spikeColor
-                };
-                game.cacabots.splice(vi, 1);
-                queueToiletRespawn(deathSpec);
-                continue;
+          if (v.aiState === 'DROPPING') {
+            const prevBottom = v.y + v.radius;
+            v.vy += gravity * dt;
+            v.x += v.vx * dt;
+            v.y += v.vy * dt;
+
+            if (v.x < 78) {
+              v.x = 82;
+              v.dir = 1;
+              v.vx = Math.abs(v.vx) || v.speed;
+            } else if (v.x > W - 78) {
+              v.x = W - 82;
+              v.dir = -1;
+              v.vx = -(Math.abs(v.vx) || v.speed);
+            }
+
+            let landedPlat = null;
+            if (v.vy >= 0) {
+              for (const plat of game.platforms) {
+                const withinPlat = v.x >= plat.x - 4 && v.x <= plat.x + plat.w + 4;
+                const nextBottom = v.y + v.radius;
+                if (withinPlat && prevBottom <= plat.y + 10 && nextBottom >= plat.y) {
+                  landedPlat = plat;
+                  break;
+                }
               }
+            }
+
+            if (landedPlat) {
+              v.y = landedPlat.y - v.radius;
+              v.vy = 0;
+              v.vx = 0;
+              v.aiState = 'PATROL';
+              v.targetLadder = null;
+              v.edgeStagnationTimer = 0;
+              v.lastEdgeCheckX = v.x;
+              if (activeIngTarget) {
+                v.dir = activeIngTarget.x >= v.x ? 1 : -1;
+              } else if (v.isAggressiveMode) {
+                v.dir = p.x >= v.x ? 1 : -1;
+              } else {
+                v.dir = Math.random() < 0.5 ? -1 : 1;
+              }
+              v.aiTimer = 0.65;
+            } else if (v.y > H + 40) {
+              if (v.carriedIngredient) {
+                dropIngredientFromCarrier(v, true);
+              }
+              const deadSpec = {
+                kind: v.kind,
+                speed: v.speed,
+                bodyColor: v.bodyColor,
+                spikeColor: v.spikeColor,
+                roleGroup: v.roleGroup
+              };
+              game.cacabots.splice(vi, 1);
+              ensureEnemyGroupBalance();
+              queueToiletRespawn(deadSpec);
+              updateHUD();
+              continue;
             }
           }
         }
 
-        if (v.touchHitCooldown > 0) v.touchHitCooldown = Math.max(0, v.touchHitCooldown - dt);
-        const contactDist = Math.hypot(p.x - v.x, (p.y - 20) - v.y);
-        if (contactDist < v.radius + 14 && v.touchHitCooldown <= 0) {
-          v.touchHitCooldown = 0.65;
-          p.invulnTimer = 0;
-          applyDamagePoints(1, v.kind === 'BOSS' ? 'BOSS ! -1 PV' : 'ENNEMI CACA ! -1 PV');
-          if (game.status !== 'PLAYING') return;
+        if (v.touchHitCooldown > 0) {
+          v.touchHitCooldown = Math.max(0, v.touchHitCooldown - dt);
         }
 
-        if (v.carryCooldown > 0) v.carryCooldown = Math.max(0, v.carryCooldown - dt);
-
-        if (v.kind !== 'BOSS' && !v.carriedIngredient && v.carryCooldown <= 0 && game.activeIngredient && !game.activeIngredient.collected) {
-          const distIng = Math.hypot(v.x - game.activeIngredient.x, v.y - game.activeIngredient.y);
-          if (distIng < v.radius + 24) {
-            const grabbed = game.activeIngredient;
-            game.activeIngredient = null;
-            const carryObj = {
-              type: grabbed.type,
-              index: grabbed.index,
-              x: v.x,
-              y: v.y - v.radius - 14,
-              collected: false,
-              carrier: v
+        const distToPlayer = Math.hypot(p.x - v.x, heroCenterY - v.y);
+        if (distToPlayer < v.radius + 14) {
+          if (game.cassouletEffectTimer > 0) {
+            const deadSpec = {
+              kind: v.kind,
+              speed: v.speed,
+              bodyColor: v.bodyColor,
+              spikeColor: v.spikeColor,
+              roleGroup: v.roleGroup
             };
-            v.carriedIngredient = carryObj;
-            game.carriedIngredient = carryObj;
-            v.carryTimer = 3.2 + Math.random() * 0.8;
-            spawnParticles(v.x, v.y - v.radius - 10, '#a3e635', 10);
-            game.floatingTexts.push({
-              x: v.x,
-              y: v.y - v.radius - 32,
-              text: 'EMBARQUÉ !',
-              color: '#bef264',
-              life: 0.85,
-              maxLife: 0.85
-            });
+            if (v.carriedIngredient) {
+              dropIngredientFromCarrier(v, true);
+            }
+            game.cacabots.splice(vi, 1);
+            ensureEnemyGroupBalance();
+            audio.playForkHit(true);
+            spawnParticles(v.x, v.y, '#a3e635', 22);
+            spawnParticles(v.x, v.y, '#78350f', 16);
+            addScore(250, v.x, v.y - 28, '💨 ÉCRASÉ ! +250', '#bef264');
+            if (v.kind !== 'BOSS') {
+              queueToiletRespawn(deadSpec);
+            }
+            updateHUD();
+            continue;
+          }
+
+          if (v.kind === 'BOSS') {
+            applyDamagePoints(1, 'BOSS ! -1 PV');
+            if (game.status !== 'PLAYING') return;
+          } else if (v.touchHitCooldown <= 0) {
+            v.touchHitCooldown = 1.1;
+            const hadNausea = p.nauseaTimer > 0;
+            p.nauseaTimer = 3.2;
+            p.vx = (p.x >= v.x ? 1 : -1) * 190;
+            p.vy = -150;
+            p.grounded = false;
+            audio.playNausea();
+            spawnParticles(p.x, p.y - 22, '#86efac', 14);
+            addScore(0, p.x, p.y - 48, hadNausea ? '🤢 NAUSÉE PROLONGÉE !' : '🤢 NAUSÉE ! VITESSE ÷2', '#86efac');
+            renderStatusBadges();
           }
         }
-
-        if (v.carriedIngredient) {
-          v.carryTimer -= dt;
-          v.carriedIngredient.x = v.x;
-          v.carriedIngredient.y = v.y - v.radius - 14;
-          if (v.carryTimer <= 0) {
-            const onPlat = getSupportingPlatform(v.x, v.y + v.radius, 28)
-              || game.platforms.find(pl => v.x >= pl.x && v.x <= pl.x + pl.w && pl.y >= v.y)
-              || game.platforms[0];
-            const margin = 28;
-            const minX = onPlat.x + margin;
-            const maxX = Math.max(minX + 10, onPlat.x + onPlat.w - margin);
-            const newX = Math.max(minX, Math.min(maxX, v.x));
-            const newY = onPlat.y - 24;
-
-            game.activeIngredient = {
-              type: v.carriedIngredient.type,
-              index: v.carriedIngredient.index,
-              x: newX,
-              y: newY,
-              collected: false
-            };
-            game.carriedIngredient = null;
-            v.carriedIngredient = null;
-            v.carryCooldown = 3.2;
-            spawnParticles(newX, newY, '#fde047', 12);
-            game.floatingTexts.push({
-              x: newX,
-              y: newY - 18,
-              text: 'LÂCHÉ ICI !',
-              color: '#fde047',
-              life: 0.9,
-              maxLife: 0.9
-            });
-          }
-        }
-
-        if (v.dodgeCooldown > 0) v.dodgeCooldown -= dt;
-        const dx = Math.abs(p.x - v.x);
-        const dy = v.y - p.y;
-        if (!p.grounded && !p.climbing && dx < v.radius + 10 && dy > 4 && dy < 105 && v.dodgeCooldown <= 0) {
-          v.dodgeCooldown = 1.3;
-          audio.dodge();
-          addScore(v.kind === 'BOSS' ? 300 : 150, v.x, v.y - 38, v.kind === 'BOSS' ? 'SAUT BOSS +300 !' : 'SAUT ESQUIVE +150 !', '#38bdf8');
-        }
-      }
-
-      if (!bp.isBossOnlyStage && game.currentIngredientIndex >= game.ingredients.length && Math.hypot(p.x - game.machine.x, p.y - game.machine.y) < 52) {
-        completeNonBossLevel();
       }
 
       for (let i = game.particles.length - 1; i >= 0; i--) {
@@ -3838,54 +5844,62 @@
 
       for (let i = game.floatingTexts.length - 1; i >= 0; i--) {
         const ft = game.floatingTexts[i];
-        ft.y -= 36 * dt;
+        ft.y -= 32 * dt;
         ft.life -= dt;
         if (ft.life <= 0) game.floatingTexts.splice(i, 1);
       }
     }
 
-    function completeNonBossLevel() {
-      audio.stopMusic();
-      audio.levelClear();
-      addScore((game.levelIndex + 1) * 500, game.machine.x, game.machine.y - 55, `PLAT PRÊT +${(game.levelIndex + 1) * 500}`, '#34d399');
-
-      if (game.levelIndex < LEVELS.length - 1) {
-        openStageIntro(game.levelIndex + 1);
+    function drawBackground() {
+      const bp = LEVELS[game.levelIndex] || LEVELS[0];
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      if (bp.hasBoss) {
+        grad.addColorStop(0, '#2a090d');
+        grad.addColorStop(0.55, '#17070c');
+        grad.addColorStop(1, '#090508');
+      } else if (bp.stageCode === 'ROUGAIL_SAUCISSE') {
+        grad.addColorStop(0, '#271109');
+        grad.addColorStop(0.55, '#170c08');
+        grad.addColorStop(1, '#09070a');
+      } else {
+        grad.addColorStop(0, '#141b2d');
+        grad.addColorStop(0.55, '#0e1322');
+        grad.addColorStop(1, '#080b14');
       }
-    }
-
-    function drawBackgroundAndStage() {
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, '#0e1424');
-      bgGrad.addColorStop(1, '#070a12');
-      ctx.fillStyle = bgGrad;
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+      ctx.strokeStyle = bp.hasBoss ? 'rgba(248, 113, 113, 0.08)' : 'rgba(148, 163, 184, 0.05)';
       ctx.lineWidth = 1;
-      for (let x = 40; x < W; x += 60) {
+      for (let gx = 0; gx <= W; gx += 48) {
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, H);
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
         ctx.stroke();
       }
-      for (let y = 40; y < H; y += 60) {
+      for (let gy = 0; gy <= H; gy += 48) {
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(W, y);
+        ctx.moveTo(0, gy);
+        ctx.lineTo(W, gy);
         ctx.stroke();
       }
 
-      const bp = LEVELS[game.levelIndex];
-      ctx.font = '700 13px Inter, sans-serif';
-      ctx.fillStyle = 'rgba(253, 230, 138, 0.6)';
-      ctx.textAlign = 'right';
-      ctx.fillText(bp.name, W - 24, H - 14);
+      ctx.fillStyle = bp.hasBoss ? '#3b1016' : (bp.stageCode === 'ROUGAIL_SAUCISSE' ? '#3a1d12' : '#1e293b');
+      ctx.fillRect(0, 0, W, 24);
+      ctx.fillRect(0, H - 24, W, 24);
+      ctx.fillRect(0, 0, 24, H);
+      ctx.fillRect(W - 24, 0, 24, H);
 
+      ctx.strokeStyle = bp.hasBoss ? 'rgba(248, 113, 113, 0.35)' : 'rgba(251, 191, 36, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+    }
+
+    function drawLadders() {
       for (const l of game.ladders) {
         const topX = l.topX !== undefined ? l.topX : l.x;
         const bottomX = l.bottomX !== undefined ? l.bottomX : l.x;
-        ctx.save();
+
         ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 4;
         ctx.beginPath();
@@ -3897,7 +5911,7 @@
 
         ctx.strokeStyle = '#f59e0b';
         ctx.lineWidth = 3;
-        const steps = Math.max(2, Math.floor((l.bottom - l.top) / 16));
+        const steps = Math.max(2, Math.floor((l.bottom - l.top) / 20));
         for (let i = 1; i < steps; i++) {
           const t = i / steps;
           const ry = l.top + (l.bottom - l.top) * t;
@@ -3907,205 +5921,201 @@
           ctx.lineTo(rx + 13, ry);
           ctx.stroke();
         }
-        ctx.restore();
-      }
-
-      for (const plat of game.platforms) {
-        ctx.save();
-        ctx.fillStyle = bp.stageCode === 'ROUGAIL_SAUCISSE' ? '#7c2d12' : '#991b1b';
-        ctx.strokeStyle = bp.stageCode === 'ROUGAIL_SAUCISSE' ? '#fdba74' : '#fca5a5';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(plat.x, plat.y, plat.w, 12, 4);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.strokeStyle = bp.stageCode === 'ROUGAIL_SAUCISSE' ? '#ea580c' : '#ef4444';
-        ctx.lineWidth = 2;
-        for (let tx = plat.x + 12; tx < plat.x + plat.w - 8; tx += 22) {
-          ctx.beginPath();
-          ctx.moveTo(tx, plat.y + 1);
-          ctx.lineTo(tx + 10, plat.y + 11);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      if (!bp.hasBoss) {
-        for (const bowl of game.toilets) {
-          drawToiletBowl(ctx, bowl.x, bowl.y, bowl.pulseFlash, game.time, bowl.alertTimer || 0);
-        }
-      }
-
-      if (!bp.isBossOnlyStage) {
-        const allCollected = game.currentIngredientIndex >= game.ingredients.length;
-        drawDishGoal(ctx, game.machine.x, game.machine.y, allCollected, game.time, bp.machineMode);
-      }
-
-      if (game.activeIngredient && !game.activeIngredient.collected) {
-        drawIngredient(ctx, game.activeIngredient.type, game.activeIngredient.x, game.activeIngredient.y, game.time, false);
-        drawIngredientPointerHand(ctx, game.activeIngredient, game.time);
-      }
-      if (game.carriedIngredient && !game.carriedIngredient.collected) {
-        drawIngredient(ctx, game.carriedIngredient.type, game.carriedIngredient.x, game.carriedIngredient.y, game.time, false);
-        drawIngredientPointerHand(ctx, game.carriedIngredient, game.time);
       }
     }
 
-    function renderFrame() {
-      const cw = window.innerWidth;
-      const ch = window.innerHeight;
-      ctx.clearRect(0, 0, cw, ch);
+    function drawPlatforms() {
+      const bp = LEVELS[game.levelIndex] || LEVELS[0];
+      const isRougail = bp.stageCode === 'ROUGAIL_SAUCISSE';
+      const isBoss = bp.hasBoss;
 
-      const shakeX = game.screenShake > 0 ? Math.sin(game.time * 62) * 8 * game.screenShake : 0;
-      const shakeY = game.screenShake > 0 ? Math.cos(game.time * 54) * 6 * game.screenShake : 0;
+      for (const plat of game.platforms) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.fillRect(plat.x + 4, plat.y + 6, plat.w, 12);
 
+        const pGrad = ctx.createLinearGradient(0, plat.y, 0, plat.y + 13);
+        if (isBoss) {
+          pGrad.addColorStop(0, '#dc2626');
+          pGrad.addColorStop(1, '#7f1d1d');
+        } else if (isRougail) {
+          pGrad.addColorStop(0, '#ea580c');
+          pGrad.addColorStop(1, '#9a3412');
+        } else {
+          pGrad.addColorStop(0, '#ef4444');
+          pGrad.addColorStop(1, '#991b1b');
+        }
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.roundRect(plat.x, plat.y, plat.w, 13, 5);
+        ctx.fill();
+
+        ctx.fillStyle = isRougail ? '#fed7aa' : '#fecaca';
+        ctx.fillRect(plat.x + 4, plat.y + 2, Math.max(0, plat.w - 8), 3);
+      }
+    }
+
+    function render() {
       ctx.save();
-      ctx.translate(viewOffsetX + shakeX, viewOffsetY + shakeY);
+      ctx.translate(viewOffsetX, viewOffsetY);
       ctx.scale(viewScale, viewScale);
 
-      drawBackgroundAndStage();
+      if (game.screenShake > 0) {
+        const mag = game.screenShake * 7;
+        ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+      }
+
+      drawBackground();
+      drawLadders();
+      drawPlatforms();
+
+      const bp = LEVELS[game.levelIndex] || LEVELS[0];
+
+      if (!bp.isBossOnlyStage) {
+        for (const bowl of game.toilets) {
+          drawToiletBowl(ctx, bowl.x, bowl.y, bowl.pulseFlash || 0, game.time, bowl.alertTimer || 0);
+        }
+
+        const dishReady = game.currentIngredientIndex >= game.ingredients.length && !game.activeIngredient;
+        drawDishGoal(ctx, game.machine.x, game.machine.y, dishReady, game.time, bp.machineMode);
+
+        if (game.activeIngredient && !game.activeIngredient.collected) {
+          drawIngredient(ctx, game.activeIngredient.type, game.activeIngredient.x, game.activeIngredient.y, game.time, false);
+          drawIngredientPointerHand(ctx, game.activeIngredient, game.time);
+        }
+      }
+
+      drawKnifePickup(ctx, game.knifePickup, game.time);
+      drawCassouletPickup(ctx, game.cassouletPickup, game.time);
+      drawPullChainPickup(ctx, game.chainPickup, game.time);
+
+      for (const s of game.suckedCacas) {
+        const t = Math.min(1, s.suckProgress);
+        const curX = s.x + (s.targetX - s.x) * t;
+        const curY = s.y + (s.targetY - s.y) * t;
+        const sc = Math.max(0.08, 1 - t * 0.92);
+        ctx.save();
+        ctx.translate(curX, curY);
+        ctx.scale(sc, sc);
+        ctx.rotate(t * Math.PI * 3);
+        drawCacaShape(ctx, s.radius, s.bodyColor, s.spikeColor, '#7dd3fc', '#bae6fd');
+        ctx.restore();
+      }
+
+      for (const v of game.cacabots) {
+        drawCacaEnemy(ctx, v, game.time);
+        if (v.carriedIngredient) {
+          drawIngredient(ctx, v.carriedIngredient.type, v.x, v.y - v.radius - 16, game.time, false);
+        }
+        drawIngredientPursuitIndicator(ctx, v, game.time);
+      }
+
+      if (game.status === 'BOSS_DEFEAT_CINEMATIC' && game.defeatedBossSnapshot) {
+        const meltProgress = 1 - Math.max(0, game.cinematicTimer / BOSS_DEFEAT_CINEMATIC_DURATION);
+        drawFilthyBoss(ctx, game.defeatedBossSnapshot, game.time, meltProgress);
+      }
 
       for (const poop of game.poopProjectiles) {
         drawPoopProjectile(ctx, poop, game.time);
       }
 
-      for (const v of game.cacabots) {
-        drawCacaEnemy(ctx, v, game.time);
-      }
-
-      for (const fork of game.forks) {
-        drawThrownFork(ctx, fork);
+      for (const f of game.forks) {
+        drawThrownFork(ctx, f);
       }
 
       drawLightningBolts(ctx, game.lightningBolts);
 
       const p = game.player;
-      const flash = p.invulnTimer > 0 && Math.floor(p.invulnTimer * 14) % 2 === 0;
-      const isVictory = game.status === 'BOSS_DEFEAT_CINEMATIC';
-
+      const isVictoryPose = game.status === 'BOSS_DEFEAT_CINEMATIC';
+      drawCassouletFartCloud(ctx, p.x, p.y, p.facingDir, game.time, game.fartCloudTimer > 0);
       drawHeroCharacter(ctx, p.x, p.y, {
-        lookDir: isVictory ? 1 : p.lookDir,
-        facingDir: isVictory ? 1 : p.facingDir,
+        facingDir: isVictoryPose ? 1 : (p.lookDir !== 0 ? p.lookDir : p.facingDir),
         walkCycle: p.walkCycle,
-        isJumping: !p.grounded && !p.climbing,
-        isClimbing: p.climbing,
-        invulnFlash: flash,
-        throwPhase: p.throwState,
+        isJumping: !p.grounded && !p.climbing && !isVictoryPose,
+        isClimbing: p.climbing && !isVictoryPose,
+        invulnFlash: p.invulnTimer > 0 && Math.floor(game.time * 18) % 2 === 0,
+        throwPhase: isVictoryPose ? 'NONE' : p.throwState,
         throwDir: p.throwDir,
-        nauseous: p.nauseaTimer > 0,
-        lickTimer: p.lickTimer,
-        victoryPose: isVictory,
-        time: game.time,
-        scale: isVictory ? 1.25 : 1
+        nauseous: p.nauseaTimer > 0 && !isVictoryPose,
+        knifeActive: game.knifeEffectTimer > 0 && !isVictoryPose,
+        lickTimer: p.lickTimer || 0,
+        victoryPose: isVictoryPose,
+        time: game.time
       });
 
-      if (isVictory && game.defeatedBossSnapshot) {
-        const elapsed = BOSS_DEFEAT_CINEMATIC_DURATION - game.cinematicTimer;
-        const meltProgress = Math.min(1, elapsed / 2.6);
-        drawFilthyBoss(ctx, game.defeatedBossSnapshot, game.time * 0.45, meltProgress);
-
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.font = '800 44px Bungee, sans-serif';
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = '#090d16';
-        ctx.strokeText('GAME OVER', W * 0.5, 110);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillText('GAME OVER', W * 0.5, 110);
-
-        ctx.font = '800 22px Bungee, sans-serif';
-        ctx.lineWidth = 5;
-        ctx.strokeText('BRAVO, BRAVO, BRAVO, BIEN JOUÉ !', W * 0.5, 152);
-        ctx.fillStyle = '#34d399';
-        ctx.fillText('BRAVO, BRAVO, BRAVO, BIEN JOUÉ !', W * 0.5, 152);
-        ctx.restore();
-      }
-
       for (const pt of game.particles) {
+        ctx.save();
         ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
         ctx.fillStyle = pt.color;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       }
-      ctx.globalAlpha = 1;
 
       for (const ft of game.floatingTexts) {
+        ctx.save();
         ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
-        ctx.font = '800 13px Bungee, sans-serif';
+        ctx.font = '800 13px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.strokeStyle = '#090d16';
-        ctx.lineWidth = 3;
-        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = '#090d16';
+        ctx.fillText(ft.text, ft.x + 1.5, ft.y + 1.5);
         ctx.fillStyle = ft.color;
         ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
       }
-      ctx.globalAlpha = 1;
 
       ctx.restore();
     }
 
     let lastTimestamp = 0;
+
     function loop(timestamp) {
       if (!lastTimestamp) lastTimestamp = timestamp;
-      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      const rawDt = (timestamp - lastTimestamp) / 1000;
       lastTimestamp = timestamp;
+      const dt = Math.min(0.05, Math.max(0.001, rawDt));
+
       game.time += dt;
 
-      if (game.status === 'START') {
+      if (startBustCanvas.style.display === 'block') {
         drawStartBustPortrait(startBustCtx, game.time);
-      } else if (game.status === 'STAGE_INTRO') {
+      }
+
+      if (game.status === 'STAGE_INTRO') {
         game.introTimer = Math.max(0, game.introTimer - dt);
-        const pct = Math.max(0, (game.introTimer / INTRO_COUNTDOWN_DURATION) * 100);
         introCountdownText.textContent = `${game.introTimer.toFixed(1)}s`;
+        const pct = Math.max(0, Math.min(100, (game.introTimer / INTRO_COUNTDOWN_DURATION) * 100));
         introGaugeFill.style.width = `${pct}%`;
+
         if (game.introTimer <= 0) {
           launchPendingStageNow();
         }
-      } else if (game.status === 'PLAYING') {
-        updatePlayer(dt);
-        updateGameObjects(dt);
       } else if (game.status === 'BOSS_DEFEAT_CINEMATIC') {
-        game.cinematicTimer = Math.max(0, game.cinematicTimer - dt * 0.55);
-        if (game.screenShake > 0) {
-          game.screenShake = Math.max(0, game.screenShake - dt * 1.6);
-        }
-        if (game.defeatedBossSnapshot) {
-          const elapsed = BOSS_DEFEAT_CINEMATIC_DURATION - game.cinematicTimer;
-          const heavyBounce = Math.abs(Math.sin(elapsed * 6.5)) * Math.max(0, 1 - elapsed / 2.8) * 34;
-          const baseY = 615 - game.defeatedBossSnapshot.radius * 0.55;
-          const prevY = game.defeatedBossSnapshot.y;
-          game.defeatedBossSnapshot.y = baseY - heavyBounce;
-          if (prevY < baseY - 4 && game.defeatedBossSnapshot.y >= baseY - 2) {
-            game.screenShake = Math.max(game.screenShake, 0.75);
-            audio.playTone(115, 36, 0.24, 'sawtooth', 0.11, 0);
-            spawnParticles(game.defeatedBossSnapshot.x, 615, '#84cc16', 18);
-          }
-        }
+        game.cinematicTimer = Math.max(0, game.cinematicTimer - dt);
         for (let i = game.particles.length - 1; i >= 0; i--) {
           const pt = game.particles[i];
           pt.x += pt.vx * dt;
           pt.y += pt.vy * dt;
-          pt.vy += 260 * dt;
+          pt.vy += 220 * dt;
           pt.life -= dt;
           if (pt.life <= 0) game.particles.splice(i, 1);
         }
-        if (game.cinematicTimer <= 0) {
+        if (game.cinematicTimer <= 0 && victoryNextBtn.classList.contains('hidden')) {
           victoryNextBtn.classList.remove('hidden');
         }
+      } else if (game.status === 'PLAYING') {
+        updatePlayer(dt);
+        updateGameObjects(dt);
       }
 
-      renderFrame();
+      render();
       requestAnimationFrame(loop);
     }
 
-    window.addEventListener('load', () => {
-      resizeCanvas();
-      loadLevel(0);
-      drawStartBustPortrait(startBustCtx, 0);
-      requestAnimationFrame(loop);
-    });
+    resizeCanvas();
+    loadLevel(0);
+    openMainMenu();
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
